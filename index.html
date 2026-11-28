@@ -330,13 +330,15 @@
     silver: { label: "\u2B25 SILVER \u2B25", color: "#aaaaaa", glowRgba: "rgba(192,192,192,0.6)", ripLabel: "\u2B25 R.I.P. \u2B25" },
     bronze: { label: "\u2B25 BUYER'S REMORSE \u2B25", color: "#CD7F32", glowRgba: null, ripLabel: "\u2B25 R.I.P. \u2B25" },
     iron: { label: "\u{1F480} BEATER \u{1F480}", color: "#71797E", glowRgba: "rgba(180,80,20,0.8)", ripLabel: "\u{1F480} R.I.P. \u{1F480}" },
+    emerald: { label: "\u2726 EMERALD \u2726", color: "#50c878", glowRgba: "rgba(80,200,120,0.7)", ripLabel: "\u2726 R.I.P. \u2726" },
     phantom: { label: "\u{1F47B} PHANTOM \u{1F47B}", color: "#8b7fc7", glowRgba: "rgba(139,127,199,0.6)", ripLabel: "\u{1F47B} R.I.P. \u{1F47B}" }
   };
-  const TIER_OPTIONS = ["diamond", "platinum", "gold", "silver", "bronze", "iron"];
+  const TIER_OPTIONS = ["diamond", "emerald", "platinum", "gold", "silver", "bronze", "iron"];
   const tierOf = (tierMeta, key) => tierMeta[key] || "silver";
-  const tierHasCrossfade = (tier) => tier === "diamond" || tier === "platinum" || tier === "gold" || tier === "silver";
-  const tierExcludedFromRotation = (tier) => tier === "iron" || tier === "phantom";
-  const tierAnniversaryColor = (tier) => tier === "diamond" ? "var(--tier-diamond)" : tier === "platinum" ? "var(--tier-platinum)" : tier === "gold" ? "var(--tier-gold)" : tier === "bronze" ? "#CD7F32" : tier === "iron" ? "#71797E" : tier === "phantom" ? "#8b7fc7" : "#aaa";
+  const tierHasCrossfade = (tier) => tier === "diamond" || tier === "platinum" || tier === "gold" || tier === "silver" || tier === "emerald";
+  const tierExcludedFromRotation = (tier) => tier === "iron" || tier === "phantom" || tier === "emerald";
+  const tierExcludedFromRankings = (tier) => tier === "iron" || tier === "phantom";
+  const tierAnniversaryColor = (tier) => tier === "diamond" ? "var(--tier-diamond)" : tier === "platinum" ? "var(--tier-platinum)" : tier === "gold" ? "var(--tier-gold)" : tier === "bronze" ? "#CD7F32" : tier === "iron" ? "#71797E" : tier === "emerald" ? "#50c878" : tier === "phantom" ? "#8b7fc7" : "#aaa";
   const _preloadedAudio = { glow: null, break: null, whoosh: null };
   setTimeout(() => {
     _preloadedAudio.glow = new Audio("assets/glow.mp3");
@@ -401,16 +403,18 @@
         };
       });
     }
-    const hasTriptych = tier === "diamond" && hoverImg && img3 && window.innerWidth >= 768;
+    const isGemReveal = tier === "diamond" || tier === "emerald";
+    const gemImg = tier === "emerald" ? "assets/emerald.png" : "assets/diamond.png";
+    const hasTriptych = isGemReveal && hoverImg && img3 && window.innerWidth >= 768;
     const hasTripleFade = tier === "platinum" && hoverImg && img3;
     const tierInfo = TIERS[tier] || TIERS.silver;
     const hasCrossfade = tierHasCrossfade(tier);
     const isAnniversary = isAnniversaryToday(purchaseDate);
     const shouldCrossfade = hoverImg && (hasCrossfade || isAnniversary);
     const anniversaryGlow = !hasCrossfade && isAnniversary && shouldCrossfade;
-    const crossfadeTransformStart = tier === "diamond" ? "translateX(-50%) scale(0.8) rotate(-3deg)" : tier === "gold" ? "translateX(-50%)" : "translateX(-50%) scale(0.95)";
-    const crossfadeTransformEnd = tier === "diamond" ? "translateX(-50%) scale(1) rotate(0deg)" : tier === "gold" ? "translateX(-50%)" : "translateX(-50%) scale(1)";
-    const crossfadeDuration = tier === "diamond" ? "2s" : tier === "gold" ? "2.5s" : "3s";
+    const crossfadeTransformStart = isGemReveal ? "translateX(-50%) scale(0.8) rotate(-3deg)" : tier === "gold" ? "translateX(-50%)" : "translateX(-50%) scale(0.95)";
+    const crossfadeTransformEnd = isGemReveal ? "translateX(-50%) scale(1) rotate(0deg)" : tier === "gold" ? "translateX(-50%)" : "translateX(-50%) scale(1)";
+    const crossfadeDuration = isGemReveal ? "2s" : tier === "gold" ? "2.5s" : "3s";
     const triggerOpen = () => {
       if (!img) return;
       setHovered(true);
@@ -432,7 +436,7 @@
         });
       }
       if (hasCrossfade && shouldCrossfade) {
-        if (tier === "diamond") {
+        if (isGemReveal) {
           diamondVisibleRef.current = setTimeout(() => {
             setDiamondShatter("visible");
             diamondShatterRef.current = setTimeout(() => {
@@ -601,7 +605,7 @@
       justifyContent: "center",
       zIndex: 9999,
       pointerEvents: "auto"
-    } }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexDirection: "column", alignItems: "center" } }, /* @__PURE__ */ React.createElement("div", { style: { position: "relative", width: "100vw", height: "42vh", display: "flex", alignItems: "center", justifyContent: "center" } }, tier === "diamond" && diamondShatter !== "done" && /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", zIndex: 10, display: "flex", alignItems: "center", justifyContent: "center", width: "100%", height: "100%", pointerEvents: "none" } }, /* @__PURE__ */ React.createElement("img", { src: "assets/diamond.png", alt: "", style: {
+    } }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexDirection: "column", alignItems: "center" } }, /* @__PURE__ */ React.createElement("div", { style: { position: "relative", width: "100vw", height: "42vh", display: "flex", alignItems: "center", justifyContent: "center" } }, isGemReveal && diamondShatter !== "done" && /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", zIndex: 10, display: "flex", alignItems: "center", justifyContent: "center", width: "100%", height: "100%", pointerEvents: "none" } }, /* @__PURE__ */ React.createElement("img", { src: gemImg, alt: "", style: {
       position: "absolute",
       width: "180px",
       height: "180px",
@@ -619,12 +623,12 @@
       "--shard-rot": `${shard.rot}deg`,
       animation: `shardFly 1.2s cubic-bezier(0.25,0.46,0.45,0.94) ${shard.delay}s forwards`,
       pointerEvents: "none"
-    } }, /* @__PURE__ */ React.createElement("img", { src: "assets/diamond.png", alt: "", style: {
+    } }, /* @__PURE__ */ React.createElement("img", { src: gemImg, alt: "", style: {
       width: "180px",
       height: "180px",
       objectFit: "contain",
       filter: "drop-shadow(0 0 12px rgba(184,240,255,0.6))"
-    } })))), hasTriptych && /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", right: "calc(50% + 20vw)", top: "50%", transform: triptychVisible ? "translateY(-50%)" : "translateY(-50%) translateX(-80px)", opacity: triptychVisible ? 1 : 0, transition: "opacity 3s ease-out 0.05s, transform 3s ease-out 0.05s", pointerEvents: "none" } }, /* @__PURE__ */ React.createElement("img", { src: img, alt: label, style: { maxWidth: "25vw", maxHeight: "35vh", objectFit: "contain", animation: triptychVisible ? "prismaticGlow 2.5s ease-in-out -1s infinite" : "none", display: "block" } })), /* @__PURE__ */ React.createElement("div", { style: { position: "relative" } }, /* @__PURE__ */ React.createElement("img", { src: img, alt: label, style: { maxWidth: isMobilePublic ? "90vw" : "50vw", maxHeight: "40vh", objectFit: "contain", filter: mainGlowFilter, display: "block", opacity: tier === "diamond" && (diamondShatter === "hidden" || diamondShatter === "visible") ? 0 : shouldCrossfade && (showHover || showImg3) ? 0 : 1, transition: `opacity ${crossfadeDuration} ease-in-out, filter 3s ease-in-out` } }), hasTripleFade && img3 && /* @__PURE__ */ React.createElement("img", { src: img3, alt: label, style: { position: "absolute", top: 0, left: "50%", transform: showImg3 ? crossfadeTransformEnd : crossfadeTransformStart, maxWidth: isMobilePublic ? "90vw" : "50vw", maxHeight: "40vh", objectFit: "contain", filter: crossfadeGlow, opacity: showImg3 && !showHover ? 1 : 0, transition: `opacity ${crossfadeDuration} ease-in-out, transform ${crossfadeDuration} ease-in-out` } }), shouldCrossfade && /* @__PURE__ */ React.createElement("img", { src: hoverImg, alt: label, style: { position: "absolute", top: 0, left: "50%", transform: showHover ? crossfadeTransformEnd : crossfadeTransformStart, maxWidth: isMobilePublic ? "90vw" : "50vw", maxHeight: "40vh", objectFit: "contain", filter: tier !== "diamond" ? crossfadeGlow : void 0, animation: tier === "diamond" && showHover ? "diamondReveal 2s ease-out forwards, prismaticGlow 2.5s ease-in-out 2s infinite" : "none", opacity: showHover ? 1 : 0, transition: `opacity ${crossfadeDuration} ease-in-out, transform ${crossfadeDuration} ease-in-out` } })), hasTriptych && /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", left: "calc(50% + 20vw)", top: "50%", transform: triptychVisible ? "translateY(-50%)" : "translateY(-50%) translateX(80px)", opacity: triptychVisible ? 1 : 0, transition: "opacity 3s ease-out 0.05s, transform 3s ease-out 0.05s", pointerEvents: "none" } }, /* @__PURE__ */ React.createElement("img", { src: img3, alt: label, style: { maxWidth: "25vw", maxHeight: "35vh", objectFit: "contain", animation: triptychVisible ? "prismaticGlow 2.5s ease-in-out -1s infinite" : "none", display: "block" } }))), /* @__PURE__ */ React.createElement("div", { style: { height: "120px", width: "100%", textAlign: "center", position: "relative" } }, /* @__PURE__ */ React.createElement("div", null, tierInfo.label && /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", letterSpacing: "6px", color: tierInfo.color, opacity: tierReveal ? 1 : 0, transition: "opacity 3s ease-in-out" } }, tierInfo.label), isOnIce && /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", letterSpacing: "6px", color: "#64c8ff", marginTop: "6px", opacity: iceGlow ? 1 : 0, transition: "opacity 3s ease-in-out" } }, "\u2744\uFE0F ON ICE \u2744\uFE0F"), anniversaryGlow && /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", letterSpacing: "6px", color: tierAnniversaryColor(tier), marginTop: "6px", opacity: showHover ? 1 : 0, transition: "opacity 3s ease-in-out" } }, "\u2726 ANNIVERSARY \u2726"), isNewPickup && tier === "silver" && /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", letterSpacing: "6px", color: "var(--tier-gold)", marginTop: "6px" } }, "\u2726 NEW PICKUP \u2726"), /* @__PURE__ */ React.createElement("div", { style: { marginTop: tierInfo.label || isOnIce || anniversaryGlow || isNewPickup ? "6px" : "0", fontSize: "13px", letterSpacing: "3px", color: nameColor, transition: "color 3s ease-in-out" } }, shoeName ? `${shoeName} - ${label}` : label)), /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", left: 0, right: 0, opacity: showStory ? 0 : 1, transition: "opacity 1s ease-in-out" } }, ogYear && /* @__PURE__ */ React.createElement("div", { style: { marginTop: "4px", fontSize: "10px", color: "#fff", letterSpacing: "1px" } }, "Originally Owned in ", ogYear), purchaseDate && /* @__PURE__ */ React.createElement("div", { style: { marginTop: "8px", fontSize: "10px", color: dark ? "#777" : "#aaa", letterSpacing: "1px" } }, "Purchase Date: ", formatDate(purchaseDate)), size && /* @__PURE__ */ React.createElement("div", { style: { marginTop: "4px", fontSize: "10px", color: dark ? "#777" : "#aaa", letterSpacing: "1px" } }, "Size: ", size), sortedDates.length > 0 && /* @__PURE__ */ React.createElement("div", { style: { marginTop: "4px", fontSize: "12px", color: dark ? "#777" : "#aaa", letterSpacing: "1px" } }, "Last Worn: ", formatDate(sortedDates[0])), isMobilePublic && /* @__PURE__ */ React.createElement("div", { style: { marginTop: "16px", fontSize: "10px", color: "#666", letterSpacing: "2px" } }, "TAP TO CLOSE")), story && /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", left: 0, right: 0, opacity: showStory ? 1 : 0, transition: "opacity 2s ease-in-out" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: "13px", color: "#fff", lineHeight: "1.8", letterSpacing: "0.5px", maxWidth: "600px", margin: "0 auto" } }, story)))), /* @__PURE__ */ React.createElement("div", { onClick: (e) => {
+    } })))), hasTriptych && /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", right: "calc(50% + 20vw)", top: "50%", transform: triptychVisible ? "translateY(-50%)" : "translateY(-50%) translateX(-80px)", opacity: triptychVisible ? 1 : 0, transition: "opacity 3s ease-out 0.05s, transform 3s ease-out 0.05s", pointerEvents: "none" } }, /* @__PURE__ */ React.createElement("img", { src: img, alt: label, style: { maxWidth: "25vw", maxHeight: "35vh", objectFit: "contain", animation: triptychVisible ? "prismaticGlow 2.5s ease-in-out -1s infinite" : "none", display: "block" } })), /* @__PURE__ */ React.createElement("div", { style: { position: "relative" } }, /* @__PURE__ */ React.createElement("img", { src: img, alt: label, style: { maxWidth: isMobilePublic ? "90vw" : "50vw", maxHeight: "40vh", objectFit: "contain", filter: mainGlowFilter, display: "block", opacity: isGemReveal && (diamondShatter === "hidden" || diamondShatter === "visible") ? 0 : shouldCrossfade && (showHover || showImg3) ? 0 : 1, transition: `opacity ${crossfadeDuration} ease-in-out, filter 3s ease-in-out` } }), hasTripleFade && img3 && /* @__PURE__ */ React.createElement("img", { src: img3, alt: label, style: { position: "absolute", top: 0, left: "50%", transform: showImg3 ? crossfadeTransformEnd : crossfadeTransformStart, maxWidth: isMobilePublic ? "90vw" : "50vw", maxHeight: "40vh", objectFit: "contain", filter: crossfadeGlow, opacity: showImg3 && !showHover ? 1 : 0, transition: `opacity ${crossfadeDuration} ease-in-out, transform ${crossfadeDuration} ease-in-out` } }), shouldCrossfade && /* @__PURE__ */ React.createElement("img", { src: hoverImg, alt: label, style: { position: "absolute", top: 0, left: "50%", transform: showHover ? crossfadeTransformEnd : crossfadeTransformStart, maxWidth: isMobilePublic ? "90vw" : "50vw", maxHeight: "40vh", objectFit: "contain", filter: !isGemReveal ? crossfadeGlow : void 0, animation: isGemReveal && showHover ? "diamondReveal 2s ease-out forwards, prismaticGlow 2.5s ease-in-out 2s infinite" : "none", opacity: showHover ? 1 : 0, transition: `opacity ${crossfadeDuration} ease-in-out, transform ${crossfadeDuration} ease-in-out` } })), hasTriptych && /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", left: "calc(50% + 20vw)", top: "50%", transform: triptychVisible ? "translateY(-50%)" : "translateY(-50%) translateX(80px)", opacity: triptychVisible ? 1 : 0, transition: "opacity 3s ease-out 0.05s, transform 3s ease-out 0.05s", pointerEvents: "none" } }, /* @__PURE__ */ React.createElement("img", { src: img3, alt: label, style: { maxWidth: "25vw", maxHeight: "35vh", objectFit: "contain", animation: triptychVisible ? "prismaticGlow 2.5s ease-in-out -1s infinite" : "none", display: "block" } }))), /* @__PURE__ */ React.createElement("div", { style: { height: "120px", width: "100%", textAlign: "center", position: "relative" } }, /* @__PURE__ */ React.createElement("div", null, tierInfo.label && /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", letterSpacing: "6px", color: tierInfo.color, opacity: tierReveal ? 1 : 0, transition: "opacity 3s ease-in-out" } }, tierInfo.label), isOnIce && /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", letterSpacing: "6px", color: "#64c8ff", marginTop: "6px", opacity: iceGlow ? 1 : 0, transition: "opacity 3s ease-in-out" } }, "\u2744\uFE0F ON ICE \u2744\uFE0F"), anniversaryGlow && /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", letterSpacing: "6px", color: tierAnniversaryColor(tier), marginTop: "6px", opacity: showHover ? 1 : 0, transition: "opacity 3s ease-in-out" } }, "\u2726 ANNIVERSARY \u2726"), isNewPickup && tier === "silver" && /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", letterSpacing: "6px", color: "var(--tier-gold)", marginTop: "6px" } }, "\u2726 NEW PICKUP \u2726"), /* @__PURE__ */ React.createElement("div", { style: { marginTop: tierInfo.label || isOnIce || anniversaryGlow || isNewPickup ? "6px" : "0", fontSize: "13px", letterSpacing: "3px", color: nameColor, transition: "color 3s ease-in-out" } }, shoeName ? `${shoeName} - ${label}` : label)), /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", left: 0, right: 0, opacity: showStory ? 0 : 1, transition: "opacity 1s ease-in-out" } }, ogYear && /* @__PURE__ */ React.createElement("div", { style: { marginTop: "4px", fontSize: "10px", color: "#fff", letterSpacing: "1px" } }, "Originally Owned in ", ogYear), purchaseDate && /* @__PURE__ */ React.createElement("div", { style: { marginTop: "8px", fontSize: "10px", color: dark ? "#777" : "#aaa", letterSpacing: "1px" } }, "Purchase Date: ", formatDate(purchaseDate)), size && /* @__PURE__ */ React.createElement("div", { style: { marginTop: "4px", fontSize: "10px", color: dark ? "#777" : "#aaa", letterSpacing: "1px" } }, "Size: ", size), sortedDates.length > 0 && /* @__PURE__ */ React.createElement("div", { style: { marginTop: "4px", fontSize: "12px", color: dark ? "#777" : "#aaa", letterSpacing: "1px" } }, "Last Worn: ", formatDate(sortedDates[0])), isMobilePublic && /* @__PURE__ */ React.createElement("div", { style: { marginTop: "16px", fontSize: "10px", color: "#666", letterSpacing: "2px" } }, "TAP TO CLOSE")), story && /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", left: 0, right: 0, opacity: showStory ? 1 : 0, transition: "opacity 2s ease-in-out" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: "13px", color: "#fff", lineHeight: "1.8", letterSpacing: "0.5px", maxWidth: "600px", margin: "0 auto" } }, story)))), /* @__PURE__ */ React.createElement("div", { onClick: (e) => {
       e.stopPropagation();
       if (showStats) setShowStats(false);
     }, style: { position: "absolute", bottom: isMobilePublic ? "16px" : "28px", right: isMobilePublic ? "16px" : "28px", zIndex: 20 } }, /* @__PURE__ */ React.createElement("button", { onClick: (e) => {
@@ -1051,7 +1055,7 @@
       transition: "background 0.6s"
     } }))));
   }
-  function ColorwayOverlay({ shoe, shoeColorways, images, colorwayMeta, tierMeta, wearLog, timeTravelDate, T, CT, dark, isMobilePublic, onClose, categoryStyle, colorwayOwned, isColorwayOwned, matchesFilter, handleImageUpload, setImages, editingMeta, setEditingMeta, metaForm, setMetaForm, setColorwayMeta, setTierMeta, setGlowMeta, glowMeta, handleEdit, setContextMenu, setInventory, retiringMeta, setRetiringMeta, retireForm, setRetireForm, IS, inventory, setColorwayOwned, graveyardMeta, setGraveyardMeta, wearLog: wearLogFull, setWearLog, colorways, setColorways, inline = false }) {
+  function ColorwayOverlay({ shoe, shoeColorways, images, colorwayMeta, tierMeta, wearLog, timeTravelDate, T, CT, dark, isMobilePublic, onClose, categoryStyle, colorwayOwned, isColorwayOwned, matchesFilter, handleImageUpload, setImages, editingMeta, setEditingMeta, metaForm, setMetaForm, setColorwayMeta, setTierMeta, setGlowMeta, glowMeta, handleEdit, setContextMenu, setInventory, retiringMeta, setRetiringMeta, retireForm, setRetireForm, IS, inventory, setColorwayOwned, graveyardMeta, setGraveyardMeta, wearLog: wearLogFull, setWearLog, colorways, setColorways, vaulted, setVaulted, inline = false }) {
     const imgW = isMobilePublic ? 72 : 120;
     const imgH = Math.round(imgW * 0.625);
     const col = categoryStyle;
@@ -1113,7 +1117,7 @@
           })
         }
       ));
-    }))), ADMIN_MODE && !timeTravelDate && editingMeta && editingMeta.shoeId === shoe.id && /* @__PURE__ */ React.createElement("div", { style: { padding: "0 16px 16px 16px" } }, /* @__PURE__ */ React.createElement(MetaEditForm, { editingMeta, metaForm, setMetaForm, setColorwayMeta, setEditingMeta, tierMeta, setTierMeta, setGlowMeta, glowMeta, setImages, images, handleImageUpload, setRetiringMeta, setRetireForm, IS, CT, T, dark, colorwayOwned, setColorwayOwned })));
+    }))), ADMIN_MODE && !timeTravelDate && editingMeta && editingMeta.shoeId === shoe.id && /* @__PURE__ */ React.createElement("div", { style: { padding: "0 16px 16px 16px" } }, /* @__PURE__ */ React.createElement(MetaEditForm, { editingMeta, metaForm, setMetaForm, setColorwayMeta, setEditingMeta, tierMeta, setTierMeta, setGlowMeta, glowMeta, setImages, images, handleImageUpload, setRetiringMeta, setRetireForm, IS, CT, T, dark, colorwayOwned, setColorwayOwned, vaulted, setVaulted })));
     if (inline) return content;
     return ReactDOM.createPortal(
       /* @__PURE__ */ React.createElement("div", { onClick: onClose, style: {
@@ -1213,7 +1217,7 @@
       } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: "9px", letterSpacing: "2px", color: "var(--vault-red)", marginBottom: "4px" } }, "#", s.count), /* @__PURE__ */ React.createElement("div", { style: { fontSize: "12px", fontWeight: "bold", color: T.text, marginBottom: "2px" } }, s.shoe), /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", color: T.text3 } }, s.colorway), /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10px", color: T.text5, marginTop: "4px" } }, formatDate(s.date)));
     })()));
   }
-  function MetaEditForm({ editingMeta, metaForm, setMetaForm, setColorwayMeta, setEditingMeta, tierMeta, setTierMeta, setGlowMeta, glowMeta, setImages, images, handleImageUpload, setRetiringMeta, setRetireForm, IS, CT, T, dark, isWishlist = false, colorwayOwned = {}, setColorwayOwned = null }) {
+  function MetaEditForm({ editingMeta, metaForm, setMetaForm, setColorwayMeta, setEditingMeta, tierMeta, setTierMeta, setGlowMeta, glowMeta, setImages, images, handleImageUpload, setRetiringMeta, setRetireForm, IS, CT, T, dark, isWishlist = false, colorwayOwned = {}, setColorwayOwned = null, vaulted = {}, setVaulted = null }) {
     const key = `${editingMeta.shoeId}_${editingMeta.colorway}`;
     const deleteParams = (type) => `/delete?key=${encodeURIComponent(key)}&type=${type}&shortName=${encodeURIComponent(editingMeta.shortName || "")}&colorway=${encodeURIComponent(editingMeta.colorway)}`;
     const hoverKey = `${key}_hover`;
@@ -1240,7 +1244,22 @@
         },
         style: { width: "14px", height: "14px", cursor: "pointer", accentColor: "#64c8ff" }
       }
-    ), /* @__PURE__ */ React.createElement("span", { style: { fontSize: "10px", letterSpacing: "3px", color: CT.text5, cursor: "pointer" } }, "\u263E DARK GLOW")), /* @__PURE__ */ React.createElement("div", { style: { marginBottom: "10px" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: "9px", letterSpacing: "2px", color: hasCrossfade ? tierInfo.color || "var(--vault-red)" : "var(--vault-red)", marginBottom: "6px" } }, hasCrossfade ? "\u2726 HOVER IMAGE (IMG 2)" : "\u2726 2ND IMAGE (ANNIVERSARY)"), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", gap: "10px" } }, hoverImgVal ? /* @__PURE__ */ React.createElement("img", { src: hoverImgVal, alt: "hover", style: { width: "80px", height: "50px", objectFit: "cover", border: `1px solid ${tierInfo.color || "var(--tier-gold)"}` } }) : /* @__PURE__ */ React.createElement(
+    ), /* @__PURE__ */ React.createElement("span", { style: { fontSize: "10px", letterSpacing: "3px", color: CT.text5, cursor: "pointer" } }, "\u263E DARK GLOW")), !isWishlist && setVaulted && /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", gap: "8px", marginBottom: "10px" } }, /* @__PURE__ */ React.createElement(
+      "input",
+      {
+        type: "checkbox",
+        checked: !!vaulted[key],
+        onChange: (e) => {
+          setVaulted((v) => {
+            const n = { ...v };
+            if (e.target.checked) n[key] = true;
+            else delete n[key];
+            return n;
+          });
+        },
+        style: { width: "14px", height: "14px", cursor: "pointer", accentColor: "#50c878" }
+      }
+    ), /* @__PURE__ */ React.createElement("span", { style: { fontSize: "10px", letterSpacing: "3px", color: CT.text5, cursor: "pointer" } }, "\u{1F512} VAULTED (hold out of rotation)")), /* @__PURE__ */ React.createElement("div", { style: { marginBottom: "10px" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: "9px", letterSpacing: "2px", color: hasCrossfade ? tierInfo.color || "var(--vault-red)" : "var(--vault-red)", marginBottom: "6px" } }, hasCrossfade ? "\u2726 HOVER IMAGE (IMG 2)" : "\u2726 2ND IMAGE (ANNIVERSARY)"), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", gap: "10px" } }, hoverImgVal ? /* @__PURE__ */ React.createElement("img", { src: hoverImgVal, alt: "hover", style: { width: "80px", height: "50px", objectFit: "cover", border: `1px solid ${tierInfo.color || "var(--tier-gold)"}` } }) : /* @__PURE__ */ React.createElement(
       "div",
       {
         style: { width: "80px", height: "50px", background: dark ? "#2a2a2a" : "#f0f0f0", border: `1px dashed ${tierInfo.color || "var(--tier-gold)"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px", color: tierInfo.color || "var(--tier-gold)", cursor: "pointer" },
@@ -1904,6 +1923,7 @@ Enter a value like "250" or "$250.00". Remove any extra decimal points.`);
     const [colorwayMeta, setColorwayMeta] = useState(() => ADMIN_MODE ? load("vault_colorway_meta", {}) : {});
     const [tierMeta, setTierMeta] = useState(() => ADMIN_MODE ? load("vault_tier_meta", {}) : {});
     const [glowMeta, setGlowMeta] = useState(() => ADMIN_MODE ? load("vault_glow_meta", {}) : {});
+    const [vaulted, setVaulted] = useState(() => ADMIN_MODE ? load("vault_vaulted", {}) : {});
     const [graveyardMeta, setGraveyardMeta] = useState(() => ADMIN_MODE ? load("vault_graveyard_meta", {}) : {});
     const [colorways, setColorways] = useState(() => ADMIN_MODE ? load("vault_colorways", {}) : {});
     const [colorwayOwned, setColorwayOwned] = useState(() => ADMIN_MODE ? load("vault_colorway_owned", {}) : {});
@@ -2053,6 +2073,7 @@ Enter a value like "250" or "$250.00". Remove any extra decimal points.`);
       setColorwayMeta(publicData.colorwayMeta || {});
       setTierMeta(publicData.tierMeta || {});
       setGlowMeta(publicData.glowMeta || {});
+      setVaulted(publicData.vaulted || {});
       setGraveyardMeta(publicData.graveyardMeta || {});
       setColorways(publicData.colorways || {});
       setColorwayOwned(publicData.colorwayOwned || {});
@@ -2067,6 +2088,7 @@ Enter a value like "250" or "$250.00". Remove any extra decimal points.`);
     useEffect(() => save("vault_colorway_meta", colorwayMeta), [colorwayMeta]);
     useEffect(() => save("vault_tier_meta", tierMeta), [tierMeta]);
     useEffect(() => save("vault_glow_meta", glowMeta), [glowMeta]);
+    useEffect(() => save("vault_vaulted", vaulted), [vaulted]);
     useEffect(() => save("vault_graveyard_meta", graveyardMeta), [graveyardMeta]);
     useEffect(() => save("vault_colorways", colorways), [colorways]);
     useEffect(() => save("vault_colorway_owned", colorwayOwned), [colorwayOwned]);
@@ -2121,7 +2143,7 @@ Enter a value like "250" or "$250.00". Remove any extra decimal points.`);
           gapRanked: rehydrate(r.gapRanked || [])
         };
       }
-      const excluded = (key) => tierExcludedFromRotation(tierOf(tierMeta, key)) || colorwayOwned[key] === false;
+      const excluded = (key) => tierExcludedFromRankings(tierOf(tierMeta, key)) || colorwayOwned[key] === false;
       const wearCounts = {};
       inventory.forEach((shoe) => {
         (wearLog[shoe.id] || []).forEach((entry) => {
@@ -2203,6 +2225,7 @@ Enter a value like "250" or "$250.00". Remove any extra decimal points.`);
           const key = `${shoe.id}_${cw}`;
           if (tierExcludedFromRotation(tierOf(tierMeta, key))) return;
           if (colorwayOwned[key] === false) return;
+          if (vaulted[key]) return;
           const meta = colorwayMeta[key] || {};
           if (meta.retireDate) return;
           if (isNewPickupCheck(meta.purchaseDate)) return;
@@ -2257,7 +2280,7 @@ Enter a value like "250" or "$250.00". Remove any extra decimal points.`);
         }
       });
       return pool;
-    }, [inventory, colorways, tierMeta, colorwayOwned, colorwayMeta, wearLog]);
+    }, [inventory, colorways, tierMeta, colorwayOwned, colorwayMeta, wearLog, vaulted]);
     const spinRoulette = () => {
       if (roulettePool.length === 0) return;
       rouletteTimers.current.forEach((t2) => clearTimeout(t2));
@@ -2323,7 +2346,7 @@ Enter a value like "250" or "$250.00". Remove any extra decimal points.`);
     const empty = 40 - filledCells;
     const allColorwayEntries = inventory.flatMap((shoe) => {
       const shoeColorways = colorways[shoe.shortName] || [];
-      return shoeColorways.filter((cw) => isColorwayOwned(shoe.id, cw)).filter((cw) => !tierExcludedFromRotation(tierOf(tierMeta, `${shoe.id}_${cw}`))).filter((cw) => {
+      return shoeColorways.filter((cw) => isColorwayOwned(shoe.id, cw)).filter((cw) => !tierExcludedFromRotation(tierOf(tierMeta, `${shoe.id}_${cw}`))).filter((cw) => !vaulted[`${shoe.id}_${cw}`]).filter((cw) => {
         const meta = colorwayMeta[`${shoe.id}_${cw}`] || {};
         return !isNewPickupCheck(meta.purchaseDate);
       }).map((cw) => {
@@ -2628,6 +2651,12 @@ Make sure server.py is running, then try again.`);
           delete n[key];
           return n;
         });
+        setVaulted((v) => {
+          if (!v[key]) return v;
+          const n = { ...v };
+          delete n[key];
+          return n;
+        });
       }
       setColorwayOwned((o) => {
         const n = { ...o };
@@ -2642,7 +2671,7 @@ Make sure server.py is running, then try again.`);
       setDreamLayout((l) => clearLayout(l));
     };
     const exportJSON = () => {
-      const data = { inventory, wearLog, images, colorwayMeta, tierMeta, glowMeta, graveyardMeta, colorways, colorwayOwned, wishlistOrder, displayLayout, dreamLayout, tierListOrder, exportedAt: (/* @__PURE__ */ new Date()).toISOString() };
+      const data = { inventory, wearLog, images, colorwayMeta, tierMeta, glowMeta, vaulted, graveyardMeta, colorways, colorwayOwned, wishlistOrder, displayLayout, dreamLayout, tierListOrder, exportedAt: (/* @__PURE__ */ new Date()).toISOString() };
       const json = JSON.stringify(data, null, 2);
       if (ADMIN_MODE) {
         fetch("/backup", {
@@ -2703,6 +2732,10 @@ Make sure server.py is running, then try again.`);
           if (data.glowMeta) {
             setGlowMeta(data.glowMeta);
             save("vault_glow_meta", data.glowMeta);
+          }
+          if (data.vaulted) {
+            setVaulted(data.vaulted);
+            save("vault_vaulted", data.vaulted);
           }
           if (data.graveyardMeta) {
             setGraveyardMeta(data.graveyardMeta);
@@ -3136,9 +3169,23 @@ Make sure server.py is running, then try again.`);
                 setWearLog((log) => ({ ...log, [shoe.id]: (log[shoe.id] || []).map((e2) => e2.colorway === cw ? { ...e2, colorway: newName } : e2) }));
                 setImages((imgs) => {
                   const n = { ...imgs };
+                  const rewritePath = (p) => {
+                    if (!p) return p;
+                    const slash = p.lastIndexOf("/");
+                    const parts = p.slice(0, slash).split("/");
+                    const file = p.slice(slash + 1);
+                    for (let i2 = parts.length - 1; i2 >= 0; i2--) {
+                      if (parts[i2] === cw) {
+                        parts[i2] = newName;
+                        break;
+                      }
+                    }
+                    const newFile = file.startsWith(cw) ? newName + file.slice(cw.length) : file;
+                    return parts.join("/") + "/" + newFile;
+                  };
                   const updatePath = (oldK, newK) => {
                     if (n[oldK]) {
-                      n[newK] = n[oldK].replace(`/${cw}/`, `/${newName}/`).replace(`/${cw}`, `/${newName}`);
+                      n[newK] = rewritePath(n[oldK]);
                       delete n[oldK];
                     }
                   };
@@ -3146,6 +3193,11 @@ Make sure server.py is running, then try again.`);
                   updatePath(`${oldKey}_hover`, `${newKey}_hover`);
                   updatePath(`${oldKey}_hover2`, `${newKey}_hover2`);
                   updatePath(`${oldKey}_onfoot`, `${newKey}_onfoot`);
+                  Object.keys(n).forEach((k) => {
+                    if (k.startsWith(`${oldKey}_spin_`)) {
+                      updatePath(k, `${newKey}${k.slice(oldKey.length)}`);
+                    }
+                  });
                   return n;
                 });
                 fetch(`/rename?shortName=${encodeURIComponent(shoe.shortName)}&oldColorway=${encodeURIComponent(cw)}&newColorway=${encodeURIComponent(newName)}`, { method: "POST" }).then((r) => r.json().then((d) => ({ ok: r.ok, data: d }))).then(({ ok, data }) => {
@@ -3173,6 +3225,14 @@ Make sure server.py is running, then try again.`);
                 });
                 setGlowMeta((gm) => {
                   const n = { ...gm };
+                  if (n[oldKey]) {
+                    n[newKey] = n[oldKey];
+                    delete n[oldKey];
+                  }
+                  return n;
+                });
+                setVaulted((vm) => {
+                  const n = { ...vm };
                   if (n[oldKey]) {
                     n[newKey] = n[oldKey];
                     delete n[oldKey];
@@ -3293,6 +3353,7 @@ Make sure server.py is running, then try again.`);
         if (collectionFilter === "silver") return t === "silver";
         if (collectionFilter === "bronze") return t === "bronze";
         if (collectionFilter === "iron") return t === "iron";
+        if (collectionFilter === "emerald") return t === "emerald";
         if (collectionFilter === "og") {
           const meta = colorwayMeta[key] || {};
           return !!meta.ogYear;
@@ -3304,7 +3365,7 @@ Make sure server.py is running, then try again.`);
         }
         return true;
       };
-      const filters = [["all", "ALL"], ["diamond", "DIAMOND"], ["platinum", "PLATINUM"], ["gold", "GOLD"], ["silver", "SILVER"], ["bronze", "BRONZE"], ["iron", "IRON"], ["og", "OG"], ["onice", "ON ICE"]];
+      const filters = [["all", "ALL"], ["diamond", "DIAMOND"], ["emerald", "EMERALD"], ["platinum", "PLATINUM"], ["gold", "GOLD"], ["silver", "SILVER"], ["bronze", "BRONZE"], ["iron", "IRON"], ["og", "OG"], ["onice", "ON ICE"]];
       const tierDescriptions = {
         diamond: "The sneakers that 10-year-old me dreamed about",
         platinum: "Original colorways of my favorite sneakers",
@@ -3312,6 +3373,7 @@ Make sure server.py is running, then try again.`);
         silver: "Wouldn't miss them, wouldn't toss them",
         bronze: "Maybe I shouldn't have bought these",
         iron: "Beaters",
+        emerald: "A former Diamond that has been put into daily rotation",
         og: "Owned the original release",
         onice: "Shoes that haven't been worn yet"
       };
@@ -3568,7 +3630,9 @@ Make sure server.py is running, then try again.`);
                   graveyardMeta,
                   setGraveyardMeta,
                   colorways,
-                  setColorways
+                  setColorways,
+                  vaulted,
+                  setVaulted
                 }
               )
             ));
@@ -4065,6 +4129,7 @@ ${entry.shoe} \xB7 ${entry.colorway} \xB7 ${entry.date}`)) {
       }), /* @__PURE__ */ React.createElement("line", { x1: pad.left, y1: pad.top, x2: pad.left, y2: H - pad.bottom, stroke: T.text5, strokeWidth: "1" }), /* @__PURE__ */ React.createElement("line", { x1: pad.left, y1: H - pad.bottom, x2: W - pad.right, y2: H - pad.bottom, stroke: T.text5, strokeWidth: "1" }))), reviewMonth !== null && monthWears[reviewMonth].length > 0 && /* @__PURE__ */ React.createElement("div", { style: { marginTop: "16px", padding: "16px", background: dark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.02)", borderRadius: "4px" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: "9px", letterSpacing: "3px", color: T.text5, marginBottom: "12px" } }, MONTHS[reviewMonth], " ", reviewYear), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: "12px" } }, monthWears[reviewMonth].map((w, i) => /* @__PURE__ */ React.createElement("div", { key: i, style: { display: "flex", alignItems: "center", gap: "10px" } }, w.img && /* @__PURE__ */ React.createElement("img", { src: w.img, alt: "", style: { width: `${imgW * 0.6}px`, height: `${imgH * 0.6}px`, objectFit: "contain" } }), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", fontWeight: "bold", color: T.text } }, w.shoe.name), /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10px", color: T.text3 } }, w.colorway), /* @__PURE__ */ React.createElement("div", { style: { fontSize: "9px", color: T.text5 } }, formatDate(w.date))))))), iceBreakers.length > 0 && /* @__PURE__ */ React.createElement("div", { style: { marginTop: "32px" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", letterSpacing: "4px", color: "#64c8ff", marginBottom: "24px" } }, "\u2744\uFE0F TAKEN OFF ICE"), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: `repeat(auto-fill, minmax(${isMobilePublic ? "130px" : "150px"}, 1fr))`, gap: "16px" } }, iceBreakers.map((ib, i) => /* @__PURE__ */ React.createElement("div", { key: i, style: { textAlign: "center" } }, /* @__PURE__ */ React.createElement("div", { style: { width: "100%", aspectRatio: "16/10", background: dark ? "#222" : "#f5f2ee", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "4px", marginBottom: "8px" } }, ib.img ? /* @__PURE__ */ React.createElement("img", { src: ib.img, alt: "", style: { width: "85%", height: "85%", objectFit: "contain" } }) : /* @__PURE__ */ React.createElement("div", { style: { fontSize: "24px", opacity: 0.2 } }, "\u{1F45F}")), /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", fontWeight: "bold", color: T.text } }, ib.shoe.name), /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10px", color: T.text3 } }, ib.colorway), /* @__PURE__ */ React.createElement("div", { style: { fontSize: "9px", color: "#64c8ff", marginTop: "2px" } }, ib.daysOnIce, " days on ice"), /* @__PURE__ */ React.createElement("div", { style: { fontSize: "9px", color: T.text5 } }, "First worn ", formatDate(ib.firstWorn)))))), newPickups.length > 0 && /* @__PURE__ */ React.createElement("div", { style: { marginTop: "48px" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", letterSpacing: "4px", color: "var(--vault-red)", marginBottom: "24px" } }, "NEW PICKUPS"), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: `repeat(auto-fill, minmax(${isMobilePublic ? "130px" : "150px"}, 1fr))`, gap: "16px" } }, newPickups.map((p, i) => /* @__PURE__ */ React.createElement("div", { key: i, style: { textAlign: "center" } }, /* @__PURE__ */ React.createElement("div", { style: { width: "100%", aspectRatio: "16/10", background: dark ? "#222" : "#f5f2ee", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "4px", marginBottom: "8px" } }, p.img ? /* @__PURE__ */ React.createElement("img", { src: p.img, alt: "", style: { width: "85%", height: "85%", objectFit: "contain" } }) : /* @__PURE__ */ React.createElement("div", { style: { fontSize: "24px", opacity: 0.2 } }, "\u{1F45F}")), /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", fontWeight: "bold", color: T.text } }, p.shoe.name), /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10px", color: T.text3 } }, p.colorway), /* @__PURE__ */ React.createElement("div", { style: { fontSize: "9px", color: T.text5, marginTop: "2px" } }, formatDate(p.purchaseDate)))))), retiredPairs.length > 0 && /* @__PURE__ */ React.createElement("div", { style: { marginTop: "48px" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", letterSpacing: "4px", color: T.text5, marginBottom: "24px" } }, "\u{1FAA6} RETIRED"), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: `repeat(auto-fill, minmax(${isMobilePublic ? "140px" : "160px"}, 1fr))`, gap: "16px" } }, retiredPairs.map((rp, i) => /* @__PURE__ */ React.createElement("div", { key: i, style: { textAlign: "center", opacity: 0.7 } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", fontWeight: "bold", color: T.text } }, rp.shoeName || rp.name), /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10px", color: T.text3 } }, rp.colorway))))));
     })(), view === "about" && /* @__PURE__ */ React.createElement("div", { style: { maxWidth: "640px", margin: "0 auto", padding: "16px 0" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", letterSpacing: "4px", color: "var(--vault-red)", marginBottom: "32px", cursor: "default", userSelect: "none" } }, "ABOUT THE VAULT"), /* @__PURE__ */ React.createElement("p", { style: { fontSize: "15px", color: T.text2, lineHeight: "2", marginBottom: "24px", fontStyle: "italic" } }, "The first time I saw the Air Jordan 4 sitting in the window of my local sneaker store, I was hooked. Every trip to the mall I would make my way to Foot Locker or Athlete's Foot and stare at the shoes worn by my favorite athletes (Jordan, Agassi, McEnroe and Jackson). I'd stand there daydreaming about the day I could own all of them."), /* @__PURE__ */ React.createElement("p", { style: { fontSize: "15px", color: T.text2, lineHeight: "2", marginBottom: "24px", fontStyle: "italic" } }, "In 2023, I decided to make that childhood dream a reality. I started with my favorite shoe ever, the Fire Red Air Jordan 4. Over the past few years, I have been able to add all of my favorite shoes with only a few exceptions."), /* @__PURE__ */ React.createElement("p", { style: { fontSize: "15px", color: T.text2, lineHeight: "2", fontStyle: "italic" } }, "This collection is for that 10-year-old boy who's been waiting since '89."), /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", letterSpacing: "4px", color: "var(--vault-red)", margin: "48px 0 24px" } }, "THE TIER SYSTEM"), [
       { tier: "diamond", label: TIERS.diamond.label, color: dark ? "var(--tier-diamond)" : "var(--tier-diamond-dark)", desc: "The sneakers that 10-year-old me dreamed about" },
+      { tier: "emerald", label: TIERS.emerald.label, color: TIERS.emerald.color, desc: "A former Diamond that has been put into daily rotation" },
       { tier: "platinum", label: TIERS.platinum.label, color: "var(--tier-platinum)", desc: "Original colorways of my favorite sneakers" },
       { tier: "gold", label: TIERS.gold.label, color: "var(--tier-gold)", desc: "Sneakers I'm glad are in my collection" },
       { tier: "silver", label: TIERS.silver.label, color: TIERS.silver.color, desc: "Wouldn't miss them, wouldn't toss them" },
@@ -4072,7 +4137,7 @@ ${entry.shoe} \xB7 ${entry.colorway} \xB7 ${entry.date}`)) {
       { tier: "iron", label: "\u2B25 IRON \u2B25", color: TIERS.iron.color, desc: "Beaters" },
       { tier: "phantom", label: TIERS.phantom.label, color: TIERS.phantom.color, desc: "Bought, never worn, sold" }
     ].map((t) => /* @__PURE__ */ React.createElement("div", { key: t.tier, style: { display: "flex", alignItems: "baseline", gap: "12px", marginBottom: "12px" } }, /* @__PURE__ */ React.createElement("span", { style: { fontSize: "10px", letterSpacing: "3px", color: t.color, whiteSpace: "nowrap", minWidth: "120px" } }, t.label), /* @__PURE__ */ React.createElement("span", { style: { fontSize: "14px", color: T.text3, fontStyle: "italic" } }, t.desc))), (() => {
-      const TIER_ORDER = { diamond: 0, platinum: 1, gold: 2, silver: 3, bronze: 4, iron: 5, phantom: 6 };
+      const TIER_ORDER = { diamond: 0, emerald: 1, platinum: 2, gold: 3, silver: 4, bronze: 5, iron: 6, phantom: 7 };
       const storyEntries = [];
       inventory.forEach((shoe) => {
         (colorways[shoe.shortName] || []).forEach((cw) => {
@@ -4141,10 +4206,11 @@ ${entry.shoe} \xB7 ${entry.colorway} \xB7 ${entry.date}`)) {
       const silvers = entries.filter(([, e]) => getTier(e) === "silver");
       const bronzes = entries.filter(([, e]) => getTier(e) === "bronze");
       const irons = entries.filter(([, e]) => getTier(e) === "iron");
+      const emeralds = entries.filter(([, e]) => getTier(e) === "emerald");
       const phantoms = entries.filter(([, e]) => getTier(e) === "phantom");
       const SectionHeader = ({ label, color }) => /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10px", letterSpacing: "4px", color, marginBottom: "16px", marginTop: "8px" } }, label);
       const renderSection = (items, label, color) => items.length > 0 && /* @__PURE__ */ React.createElement("div", { style: { marginBottom: "32px" } }, /* @__PURE__ */ React.createElement(SectionHeader, { label, color }), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: "12px" } }, items.map(([k, e]) => /* @__PURE__ */ React.createElement(GraveyardCard, { key: k, entryKey: k, entry: e, T, CT, dark, setColorways, setGraveyardMeta, setColorwayOwned, setTierMeta, isMobilePublic }))));
-      return /* @__PURE__ */ React.createElement("div", null, entries.length === 0 ? /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", letterSpacing: "4px", color: T.text5 } }, "\u{1FAA6} THE GRAVEYARD IS EMPTY") : /* @__PURE__ */ React.createElement(React.Fragment, null, renderSection(diamonds, "\u2726 RETIRED DIAMOND \u2726", "var(--tier-diamond)"), renderSection(platinums, "\u2726 RETIRED PLATINUM \u2726", "var(--tier-platinum)"), renderSection(golds, "\u2726 RETIRED GOLD \u2726", "var(--tier-gold)"), renderSection(silvers, "\u2B25 RETIRED SILVER \u2B25", T.text4), renderSection(bronzes, "\u2B25 RETIRED BRONZE \u2B25", "#CD7F32"), renderSection(irons, "\u{1F480} RETIRED IRON \u{1F480}", "#71797E"), renderSection(phantoms, "\u{1F47B} PHANTOM \u{1F47B}", "#8b7fc7")));
+      return /* @__PURE__ */ React.createElement("div", null, entries.length === 0 ? /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", letterSpacing: "4px", color: T.text5 } }, "\u{1FAA6} THE GRAVEYARD IS EMPTY") : /* @__PURE__ */ React.createElement(React.Fragment, null, renderSection(diamonds, "\u2726 RETIRED DIAMOND \u2726", "var(--tier-diamond)"), renderSection(emeralds, "\u2726 RETIRED EMERALD \u2726", "#50c878"), renderSection(platinums, "\u2726 RETIRED PLATINUM \u2726", "var(--tier-platinum)"), renderSection(golds, "\u2726 RETIRED GOLD \u2726", "var(--tier-gold)"), renderSection(silvers, "\u2B25 RETIRED SILVER \u2B25", T.text4), renderSection(bronzes, "\u2B25 RETIRED BRONZE \u2B25", "#CD7F32"), renderSection(irons, "\u{1F480} RETIRED IRON \u{1F480}", "#71797E"), renderSection(phantoms, "\u{1F47B} PHANTOM \u{1F47B}", "#8b7fc7")));
     })(), view === "tierlist" && (() => {
       const TL_TIERS = ["s", "a", "b", "c", "d", "f"];
       const TL_COLORS = {
@@ -4155,7 +4221,7 @@ ${entry.shoe} \xB7 ${entry.colorway} \xB7 ${entry.date}`)) {
         d: { bg: "#bfff7f", letter: "D" },
         f: { bg: "#ff4444", letter: "F" }
       };
-      const TIER_TO_LETTER = { diamond: "s", platinum: "a", gold: "b", silver: "c", bronze: "d" };
+      const TIER_TO_LETTER = { diamond: "s", emerald: "a", platinum: "a", gold: "b", silver: "c", bronze: "d" };
       const allKeys = Object.keys(tierMeta).filter((k) => {
         const t = tierMeta[k];
         if (t === "iron" || t === "phantom") return false;
@@ -4560,7 +4626,7 @@ ${entry.shoe} \xB7 ${entry.colorway} \xB7 ${entry.date}`)) {
         const shoe = inventory.find((s) => s.id === shoeId);
         const metaKey = `${shoeId}_${colorway}`;
         const currentTier = tierOf(tierMeta, metaKey);
-        const tierOptions = ["diamond", "platinum", "gold", "silver", "bronze", "iron", "phantom"];
+        const tierOptions = ["diamond", "emerald", "platinum", "gold", "silver", "bronze", "iron", "phantom"];
         const menuItems = [
           { label: "LOG WEAR", icon: "\u{1F45F}", action: () => {
             setLoggingId(shoeId);
@@ -4619,7 +4685,7 @@ ${entry.shoe} \xB7 ${entry.colorway} \xB7 ${entry.date}`)) {
                 cursor: "pointer",
                 fontFamily: "'Aptos','Segoe UI',sans-serif",
                 textTransform: "uppercase"
-              } }, t === "diamond" ? "\u{1F48E}" : t === "platinum" ? "PT" : t === "gold" ? "AU" : t === "silver" ? "AG" : t === "bronze" ? "\u2B25" : t === "phantom" ? "\u{1F47B}" : "FE");
+              } }, t === "diamond" ? "\u{1F48E}" : t === "platinum" ? "PT" : t === "gold" ? "AU" : t === "silver" ? "AG" : t === "bronze" ? "\u2B25" : t === "emerald" ? "\u{1F49A}" : t === "phantom" ? "\u{1F47B}" : "FE");
             })));
           }
           return /* @__PURE__ */ React.createElement(

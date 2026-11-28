@@ -290,7 +290,7 @@
         "date": "2026-01-16"
       },
       {
-        "colorway": "Black Cement",
+        "colorway": "Black Cement (2019)",
         "date": "2025-12-24"
       },
       {
@@ -335,19 +335,19 @@
       },
       {
         "date": "2023-01-15",
-        "colorway": "Black Cement"
+        "colorway": "Black Cement (2019)"
       },
       {
         "date": "2024-01-04",
-        "colorway": "Black Cement"
+        "colorway": "Black Cement (2019)"
       },
       {
         "date": "2024-08-16",
-        "colorway": "Black Cement"
+        "colorway": "Black Cement (2019)"
       },
       {
         "date": "2025-04-25",
-        "colorway": "Black Cement"
+        "colorway": "Black Cement (2019)"
       },
       {
         "date": "2023-03-18",
@@ -419,7 +419,7 @@
       },
       {
         "date": "2026-10-30",
-        "colorway": "Black Cement"
+        "colorway": "Black Cement (2019)"
       }
     ],
     "5": [
@@ -553,10 +553,6 @@
       },
       {
         "date": "2026-05-22",
-        "colorway": "Olive"
-      },
-      {
-        "date": "2026-11-27",
         "colorway": "Olive"
       }
     ],
@@ -759,7 +755,6 @@
     "3_Rare Air": "Shoes/AJ3/Rare Air/Rare Air.png",
     "3_A Ma Maniere WYWS": "Shoes/AJ3/A Ma Maniere WYWS/A Ma Maniere WYWS.png",
     "4_Fire Red_hover": "Shoes/AJ4/Fire Red/Fire Red_hover.png",
-    "4_Black Cement_hover": "Shoes/AJ4/Black Cement/Black Cement_hover.png",
     "4_White Cement": "Shoes/AJ4/White Cement/White Cement.png",
     "4_Military Blue": "Shoes/AJ4/Military Blue/Military Blue.png",
     "4_What the 4": "Shoes/AJ4/What the 4/What the 4.png",
@@ -828,7 +823,6 @@
     "21_Purple_hover": "Shoes/AFMCB/Purple/Purple_hover.png",
     "1773621809428_Sea Salt_hover": "Shoes/NB FF/Sea Salt/Sea Salt_hover.png",
     "4_Fire Red_hover2": "Shoes/AJ4/Fire Red/Fire Red_hover2.png",
-    "4_Black Cement_hover2": "Shoes/AJ4/Black Cement/Black Cement_hover2.png",
     "16_Volt_hover2": "Shoes/SC2/Volt/Volt_hover2.png",
     "15_Hot Lava_hover2": "Shoes/ATC2/Hot Lava/Hot Lava_hover2.png",
     "18_Concord": "Shoes/AJ11/Concord/Concord.png",
@@ -836,7 +830,6 @@
     "1775259901810_Dark Grape": "Shoes/ATC4/Dark Grape/Dark Grape.png",
     "15_Black Lava": "Shoes/ATC2/Black Lava/Black Lava.png",
     "4_Fire Red": "Shoes/AJ4/Fire Red/Fire Red.png",
-    "4_Black Cement": "Shoes/AJ4/Black Cement/Black Cement.png",
     "15_Hot Lava": "Shoes/ATC2/Hot Lava/Hot Lava.png",
     "16_Volt": "Shoes/SC2/Volt/Volt.png",
     "4_White Cement_hover2": "Shoes/AJ4/White Cement/White Cement_hover2.png",
@@ -923,7 +916,6 @@
     "4_Red Cement_onfoot": "Shoes/AJ4/Red Cement/Red Cement_onfoot.png",
     "4_Cave Stone_onfoot": "Shoes/AJ4/Cave Stone/Cave Stone_onfoot.png",
     "4_Fire Red_onfoot": "Shoes/AJ4/Fire Red/Fire Red_onfoot.png",
-    "4_Black Cement_onfoot": "Shoes/AJ4/Black Cement/Black Cement_onfoot.png",
     "4_White Cement_onfoot": "Shoes/AJ4/White Cement/White Cement_onfoot.png",
     "4_Military Blue_onfoot": "Shoes/AJ4/Military Blue/Military Blue_onfoot.png",
     "4_What the 4_onfoot": "Shoes/AJ4/What the 4/What the 4_onfoot.png",
@@ -1375,42 +1367,6 @@
     "3_Rare Air_spin_34": "Shoes/AJ3/Rare Air/spin/Rare Air_spin_34.png",
     "3_Rare Air_spin_35": "Shoes/AJ3/Rare Air/spin/Rare Air_spin_35.png",
     "3_Rare Air_spin_36": "Shoes/AJ3/Rare Air/spin/Rare Air_spin_36.png",
-    "4_Black Cement_spin_01": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_01.png",
-    "4_Black Cement_spin_02": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_02.png",
-    "4_Black Cement_spin_03": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_03.png",
-    "4_Black Cement_spin_04": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_04.png",
-    "4_Black Cement_spin_05": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_05.png",
-    "4_Black Cement_spin_06": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_06.png",
-    "4_Black Cement_spin_07": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_07.png",
-    "4_Black Cement_spin_08": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_08.png",
-    "4_Black Cement_spin_09": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_09.png",
-    "4_Black Cement_spin_10": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_10.png",
-    "4_Black Cement_spin_11": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_11.png",
-    "4_Black Cement_spin_12": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_12.png",
-    "4_Black Cement_spin_13": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_13.png",
-    "4_Black Cement_spin_14": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_14.png",
-    "4_Black Cement_spin_15": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_15.png",
-    "4_Black Cement_spin_16": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_16.png",
-    "4_Black Cement_spin_17": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_17.png",
-    "4_Black Cement_spin_18": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_18.png",
-    "4_Black Cement_spin_19": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_19.png",
-    "4_Black Cement_spin_20": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_20.png",
-    "4_Black Cement_spin_21": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_21.png",
-    "4_Black Cement_spin_22": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_22.png",
-    "4_Black Cement_spin_23": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_23.png",
-    "4_Black Cement_spin_24": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_24.png",
-    "4_Black Cement_spin_25": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_25.png",
-    "4_Black Cement_spin_26": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_26.png",
-    "4_Black Cement_spin_27": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_27.png",
-    "4_Black Cement_spin_28": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_28.png",
-    "4_Black Cement_spin_29": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_29.png",
-    "4_Black Cement_spin_30": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_30.png",
-    "4_Black Cement_spin_31": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_31.png",
-    "4_Black Cement_spin_32": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_32.png",
-    "4_Black Cement_spin_33": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_33.png",
-    "4_Black Cement_spin_34": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_34.png",
-    "4_Black Cement_spin_35": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_35.png",
-    "4_Black Cement_spin_36": "Shoes/AJ4/Black Cement/spin/Black Cement_spin_36.png",
     "4_White Cement_spin_01": "Shoes/AJ4/White Cement/spin/White Cement_spin_01.png",
     "4_White Cement_spin_02": "Shoes/AJ4/White Cement/spin/White Cement_spin_02.png",
     "4_White Cement_spin_03": "Shoes/AJ4/White Cement/spin/White Cement_spin_03.png",
@@ -1555,7 +1511,50 @@
     "21_Purple_spin_34": "Shoes/AFMCB/Purple/spin/Purple_spin_34.png",
     "21_Purple_spin_35": "Shoes/AFMCB/Purple/spin/Purple_spin_35.png",
     "21_Purple_spin_36": "Shoes/AFMCB/Purple/spin/Purple_spin_36.png",
-    "7_Cardinal_onfoot": "Shoes/AJ7/Cardinal/Cardinal_onfoot.png"
+    "7_Cardinal_onfoot": "Shoes/AJ7/Cardinal/Cardinal_onfoot.png",
+    "4_Black Cement (2019)": "Shoes/AJ4/Black Cement (2019)/Black Cement (2019).png",
+    "4_Black Cement (2019)_hover": "Shoes/AJ4/Black Cement (2019)/Black Cement (2019)_hover.png",
+    "4_Black Cement (2019)_hover2": "Shoes/AJ4/Black Cement (2019)/Black Cement (2019)_hover2.png",
+    "4_Black Cement (2019)_onfoot": "Shoes/AJ4/Black Cement (2019)/Black Cement (2019)_onfoot.png",
+    "4_Black Cement (2019)_spin_01": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_01.png",
+    "4_Black Cement (2019)_spin_02": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_02.png",
+    "4_Black Cement (2019)_spin_03": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_03.png",
+    "4_Black Cement (2019)_spin_04": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_04.png",
+    "4_Black Cement (2019)_spin_05": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_05.png",
+    "4_Black Cement (2019)_spin_06": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_06.png",
+    "4_Black Cement (2019)_spin_07": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_07.png",
+    "4_Black Cement (2019)_spin_08": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_08.png",
+    "4_Black Cement (2019)_spin_09": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_09.png",
+    "4_Black Cement (2019)_spin_10": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_10.png",
+    "4_Black Cement (2019)_spin_11": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_11.png",
+    "4_Black Cement (2019)_spin_12": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_12.png",
+    "4_Black Cement (2019)_spin_13": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_13.png",
+    "4_Black Cement (2019)_spin_14": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_14.png",
+    "4_Black Cement (2019)_spin_15": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_15.png",
+    "4_Black Cement (2019)_spin_16": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_16.png",
+    "4_Black Cement (2019)_spin_17": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_17.png",
+    "4_Black Cement (2019)_spin_18": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_18.png",
+    "4_Black Cement (2019)_spin_19": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_19.png",
+    "4_Black Cement (2019)_spin_20": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_20.png",
+    "4_Black Cement (2019)_spin_21": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_21.png",
+    "4_Black Cement (2019)_spin_22": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_22.png",
+    "4_Black Cement (2019)_spin_23": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_23.png",
+    "4_Black Cement (2019)_spin_24": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_24.png",
+    "4_Black Cement (2019)_spin_25": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_25.png",
+    "4_Black Cement (2019)_spin_26": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_26.png",
+    "4_Black Cement (2019)_spin_27": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_27.png",
+    "4_Black Cement (2019)_spin_28": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_28.png",
+    "4_Black Cement (2019)_spin_29": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_29.png",
+    "4_Black Cement (2019)_spin_30": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_30.png",
+    "4_Black Cement (2019)_spin_31": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_31.png",
+    "4_Black Cement (2019)_spin_32": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_32.png",
+    "4_Black Cement (2019)_spin_33": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_33.png",
+    "4_Black Cement (2019)_spin_34": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_34.png",
+    "4_Black Cement (2019)_spin_35": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_35.png",
+    "4_Black Cement (2019)_spin_36": "Shoes/AJ4/Black Cement (2019)/spin/Black Cement (2019)_spin_36.png",
+    "4_Black Cement (2026)": "Shoes/AJ4/Black Cement (2026)/Black Cement (2026).png",
+    "4_Black Cement (2026)_hover2": "Shoes/AJ4/Black Cement (2026)/Black Cement (2026)_hover2.png",
+    "4_Black Cement (2026)_hover": "Shoes/AJ4/Black Cement (2026)/Black Cement (2026)_hover.png"
   },
   "colorwayMeta": {
     "3_White Cement Reimagined": {
@@ -1653,18 +1652,6 @@
       "saleTime": "",
       "comfortRating": "",
       "releaseYear": "2018"
-    },
-    "4_Black Cement": {
-      "purchaseDate": "2023-01-15",
-      "retailer": "EBAY",
-      "size": "12.5",
-      "notes": "",
-      "ogYear": "",
-      "story": "Although the Fire Red 4s were my first love, these are a close second.  I was watching game five of the Bulls v Cavs with my dad when Michael Jordan hit \"the shot\".  I paid way over retail to add these shoes to my collection.",
-      "saleDate": "",
-      "saleTime": "",
-      "comfortRating": "",
-      "releaseYear": "2019"
     },
     "4_Fire Red": {
       "purchaseDate": "2023-01-07",
@@ -2155,6 +2142,30 @@
       "saleTime": "",
       "comfortRating": "7",
       "releaseYear": "2024"
+    },
+    "4_Black Cement (2019)": {
+      "purchaseDate": "2023-01-15",
+      "retailer": "EBAY",
+      "size": "12.5",
+      "notes": "",
+      "ogYear": "",
+      "story": "The 2019 release of these sneakers were one of the crown jewels of my collection.  I decided to buy the 2026 release and put these into daily rotation.  Glad i get to wear these every day.",
+      "saleDate": "",
+      "saleTime": "",
+      "comfortRating": "",
+      "releaseYear": "2019"
+    },
+    "4_Black Cement (2026)": {
+      "purchaseDate": "2026-11-27",
+      "retailer": "SNKRS",
+      "size": "12.5",
+      "notes": "",
+      "ogYear": "",
+      "story": "Although the Fire Red 4s were my first love, these are a close second.  I was watching game five of the Bulls v Cavs with my dad when Michael Jordan hit \"the shot\".  I paid way over retail to add these shoes to my collection.",
+      "saleDate": "",
+      "saleTime": "",
+      "comfortRating": "",
+      "releaseYear": "2026"
     }
   },
   "tierMeta": {
@@ -2167,7 +2178,6 @@
     "3_Rare Air": "bronze",
     "3_A Ma Maniere WYWS": "bronze",
     "4_Fire Red": "diamond",
-    "4_Black Cement": "diamond",
     "4_White Cement": "platinum",
     "4_Military Blue": "platinum",
     "4_What the 4": "gold",
@@ -2207,7 +2217,9 @@
     "16_White Infrared": "gold",
     "1773621809428_Black Metallic": "iron",
     "1781448435188_Grinch": "platinum",
-    "4_White Thunder": "phantom"
+    "4_White Thunder": "phantom",
+    "4_Black Cement (2019)": "emerald",
+    "4_Black Cement (2026)": "diamond"
   },
   "glowMeta": {
     "6_Reverse Infrared": true,
@@ -2216,14 +2228,18 @@
     "3_Black Cement": true,
     "3_Rare Air": true,
     "3_A Ma Maniere WYWS": true,
-    "4_Black Cement": true,
     "5_Black Metallic Reimagined": true,
     "6_Infrared": true,
     "11_Flu Game": true,
     "21_Purple": true,
     "8_Playoffs": true,
     "9_Olive": true,
-    "1773621809428_Black Metallic": true
+    "1773621809428_Black Metallic": true,
+    "4_Black Cement (2019)": true,
+    "4_Black Cement (2026)": true
+  },
+  "vaulted": {
+    "4_Black Cement (2026)": true
   },
   "graveyardMeta": {
     "4_White Thunder": {
@@ -2286,13 +2302,14 @@
     ],
     "AJ4": [
       "Fire Red",
-      "Black Cement",
+      "Black Cement (2026)",
       "White Cement",
       "Military Blue",
       "What the 4",
       "A Ma Maniere",
       "A Ma Maniere WYWS",
       "Cave Stone",
+      "Black Cement (2019)",
       "Red Cement"
     ],
     "AJ5": [
@@ -2377,7 +2394,6 @@
     "3_Rare Air": true,
     "3_A Ma Maniere WYWS": true,
     "4_Fire Red": true,
-    "4_Black Cement": true,
     "4_White Cement": true,
     "4_Military Blue": true,
     "4_What the 4": true,
@@ -2418,7 +2434,9 @@
     "1773621809428_Black Metallic": true,
     "1781448435188_Grinch": false,
     "4_White Thunder": true,
-    "1_Reverse Olive": true
+    "1_Reverse Olive": true,
+    "4_Black Cement (2019)": true,
+    "4_Black Cement (2026)": true
   },
   "wishlistOrder": [
     "18",
@@ -2506,7 +2524,7 @@
       },
       {
         "code": "AJ4",
-        "colorway": "Black Cement"
+        "colorway": "Black Cement (2026)"
       },
       {
         "code": "AJ4",
@@ -2658,7 +2676,7 @@
       },
       {
         "code": "AJ4",
-        "colorway": "Black Cement"
+        "colorway": "Black Cement (2026)"
       },
       {
         "code": "AJ4",
@@ -2803,6 +2821,7 @@
       "7_Cardinal"
     ],
     "a": [
+      "4_Black Cement (2019)",
       "5_Black Tongue",
       "21_Purple",
       "1774096319133_Billy Hoyle",
@@ -2875,7 +2894,7 @@
         "shoeId": 4,
         "shoeName": "Air Jordan 4",
         "shortName": "AJ4",
-        "colorway": "Black Cement",
+        "colorway": "Black Cement (2019)",
         "count": 6,
         "lastWorn": "2026-10-30"
       },
@@ -2917,7 +2936,7 @@
         "shoeId": 4,
         "shoeName": "Air Jordan 4",
         "shortName": "AJ4",
-        "colorway": "Black Cement"
+        "colorway": "Black Cement (2019)"
       },
       {
         "shoeId": 1774096319133,
@@ -3173,11 +3192,11 @@
         "shoeId": 4,
         "shoeName": "Air Jordan 4",
         "shortName": "AJ4",
-        "colorway": "Black Cement",
+        "colorway": "Black Cement (2019)",
         "days": 354,
         "from": "2023-01-15",
         "to": "2024-01-04",
-        "entryKey": "4_Black Cement_2023-01-15"
+        "entryKey": "4_Black Cement (2019)_2023-01-15"
       },
       {
         "shoeId": 2,
@@ -3242,20 +3261,20 @@
     ]
   },
   "precomputedLastWorn": {
-    "key": "9_Olive",
-    "shoeId": 9,
-    "shoeName": "Air Jordan 9",
-    "shortName": "AJ9",
-    "colorway": "Olive",
-    "date": "2026-11-27"
-  },
-  "precomputedPreviousWorn": {
     "key": "5_Black Metallic Reimagined",
     "shoeId": 5,
     "shoeName": "Air Jordan 5",
     "shortName": "AJ5",
     "colorway": "Black Metallic Reimagined",
     "date": "2026-11-25"
+  },
+  "precomputedPreviousWorn": {
+    "key": "5_Black Tongue",
+    "shoeId": 5,
+    "shoeName": "Air Jordan 5",
+    "shortName": "AJ5",
+    "colorway": "Black Tongue",
+    "date": "2026-11-21"
   },
   "precomputedUpNext": {
     "key": "8_Playoffs",
@@ -3265,13 +3284,6 @@
     "colorway": "Playoffs",
     "date": "2026-05-08"
   },
-  "precomputedOnFeetToday": {
-    "key": "9_Olive",
-    "shoeId": 9,
-    "shoeName": "Air Jordan 9",
-    "shortName": "AJ9",
-    "colorway": "Olive",
-    "date": "2026-11-27"
-  },
-  "builtAt": "2026-11-27T16:16:26.427480Z"
+  "precomputedOnFeetToday": null,
+  "builtAt": "2026-11-28T21:22:31.997377Z"
 }

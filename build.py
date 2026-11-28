@@ -17,8 +17,13 @@ from datetime import datetime, timezone
 VAULT_FILE  = "vault-data.json"
 PUBLIC_FILE = "public-data.json"
 
-# Tiers excluded from rotation, rankings, and UP NEXT candidacy.
-EXCLUDED_TIERS = {"iron", "phantom"}
+# Tiers excluded from the Top 10 rankings. Emerald ("The Last Dance") is
+# deliberately NOT here - a Last Dance pair keeps its earned record on the
+# leaderboards even though it's out of the wear rotation.
+RANKING_EXCLUDED_TIERS = {"iron", "phantom"}
+# Tiers excluded from rotation / UP NEXT candidacy. Emerald IS here: a Last
+# Dance pair is worn by choice, so the app never surfaces it as "up next".
+ROTATION_EXCLUDED_TIERS = {"iron", "phantom", "emerald"}
 
 def parse_price(raw):
     """Strip non-numeric chars and parse as float. Returns None if invalid."""
@@ -64,8 +69,9 @@ def compute_rankings(data):
         return tier_meta.get(key, "silver")
 
     def excluded(key):
-        """Iron tier and unowned colorways are excluded from all rankings."""
-        if tier_of(key) in EXCLUDED_TIERS:
+        """Iron/phantom tiers and unowned colorways are excluded from rankings.
+        Emerald is NOT excluded here - its record stays on the leaderboards."""
+        if tier_of(key) in RANKING_EXCLUDED_TIERS:
             return True
         if colorway_owned.get(key) is False:
             return True
@@ -275,6 +281,7 @@ def compute_last_worn_up_next(data):
     tier_meta      = data.get("tierMeta", {})
     colorway_owned = data.get("colorwayOwned", {})
     colorways      = data.get("colorways", {})
+    vaulted        = data.get("vaulted", {})
 
     shoe_by_id = {s["id"]: s for s in inventory}
 
@@ -374,7 +381,9 @@ def compute_last_worn_up_next(data):
             key = f"{shoe['id']}_{cw}"
             if colorway_owned.get(key) is False:
                 continue
-            if tier_meta.get(key, "silver") in EXCLUDED_TIERS:
+            if tier_meta.get(key, "silver") in ROTATION_EXCLUDED_TIERS:
+                continue
+            if vaulted.get(key):   # held out of rotation (keeps rankings, drops from UP NEXT)
                 continue
             if is_new_pickup(colorway_meta.get(key, {}).get("purchaseDate")):
                 continue
