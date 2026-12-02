@@ -2470,6 +2470,8 @@ Enter a value like "250" or "$250.00". Remove any extra decimal points.`);
       const colorway = key.slice(underIdx + 1);
       const shoe = inventory.find((s) => s.id === shoeId);
       if (!shoe) return;
+      if (!(colorways[shoe.shortName] || []).includes(colorway)) return;
+      if (!isColorwayOwned(shoe.id, colorway)) return;
       anniversaries.push({ shoe, colorway, years });
     });
     const nowMs = Date.now();
