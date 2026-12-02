@@ -834,6 +834,8 @@
     const glowColor = tierInfo.glowRgba || "rgba(150,150,150,0.6)";
     const purchaseDate = formatDate(entry.purchaseDate);
     const retireDate = formatDate(entry.retireDate);
+    const normalFilter = "none";
+    const ghostFilter = "grayscale(1) brightness(1.4) opacity(0.35)";
     const triggerOpen = () => {
       if (!entry.img) return;
       setHovered(true);
