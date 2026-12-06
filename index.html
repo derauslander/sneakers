@@ -3382,7 +3382,10 @@ Make sure server.py is running, then try again.`);
         onice: "Shoes that haven't been worn yet"
       };
       const filterDesc = tierDescriptions[collectionFilter] || null;
-      return /* @__PURE__ */ React.createElement(React.Fragment, null, isMobilePublic ? /* @__PURE__ */ React.createElement("div", { style: { marginBottom: "16px" } }, /* @__PURE__ */ React.createElement("select", { value: collectionFilter, onChange: (e) => setCollectionFilter(e.target.value), style: {
+      return /* @__PURE__ */ React.createElement(React.Fragment, null, isMobilePublic ? /* @__PURE__ */ React.createElement("div", { style: { marginBottom: "16px" } }, /* @__PURE__ */ React.createElement("select", { value: collectionFilter, onChange: (e) => {
+        setCollectionFilter(e.target.value);
+        if (expandedShoe) closePanel();
+      }, style: {
         background: T.inputBg,
         border: `1px solid ${T.inputBorder}`,
         color: T.inputText,
@@ -3391,7 +3394,10 @@ Make sure server.py is running, then try again.`);
         letterSpacing: "3px",
         fontFamily: "'Aptos','Segoe UI',sans-serif",
         width: "100%"
-      } }, filters.filter(([id]) => (id !== "onice" || hasOnIce) && (id !== "og" || hasOG)).map(([id, label]) => /* @__PURE__ */ React.createElement("option", { key: id, value: id }, label))), filterDesc && /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", fontStyle: "italic", color: T.text4, marginTop: "8px" } }, filterDesc)) : /* @__PURE__ */ React.createElement("div", { style: { marginBottom: "16px" } }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "baseline" } }, filters.filter(([id]) => (id !== "onice" || hasOnIce) && (id !== "og" || hasOG)).map(([id, label]) => /* @__PURE__ */ React.createElement("button", { key: id, onClick: () => setCollectionFilter(id), style: {
+      } }, filters.filter(([id]) => (id !== "onice" || hasOnIce) && (id !== "og" || hasOG)).map(([id, label]) => /* @__PURE__ */ React.createElement("option", { key: id, value: id }, label))), filterDesc && /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", fontStyle: "italic", color: T.text4, marginTop: "8px" } }, filterDesc)) : /* @__PURE__ */ React.createElement("div", { style: { marginBottom: "16px" } }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "baseline" } }, filters.filter(([id]) => (id !== "onice" || hasOnIce) && (id !== "og" || hasOG)).map(([id, label]) => /* @__PURE__ */ React.createElement("button", { key: id, onClick: () => {
+        setCollectionFilter(id);
+        if (expandedShoe) closePanel();
+      }, style: {
         background: "transparent",
         border: "none",
         cursor: "pointer",
@@ -3460,45 +3466,64 @@ Make sure server.py is running, then try again.`);
             const cwWears = timeTravelDate ? (wearLog[shoe.id] || []).filter((e) => e.colorway === cw && e.date <= timeTravelDate) : (wearLog[shoe.id] || []).filter((e) => e.colorway === cw);
             const cwIsNew = isNewPickupCheck(meta.purchaseDate);
             const cwIsOnIce = cwWears.length === 0 && !tierExcludedFromRotation(tierOf(tierMeta, metaKey)) && colorwayOwned[metaKey] !== false && !cwIsNew;
-            return /* @__PURE__ */ React.createElement("div", { key: `${shoe.id}_${cw}`, style: { background: T.cardBg, border: `1px solid ${expandedShoe === shoe.id ? "var(--vault-red)" : T.border}`, width: imgW + 32, position: "relative", overflow: "hidden" } }, /* @__PURE__ */ React.createElement("div", { style: { padding: "10px 16px 4px 16px" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: "12px", color: CT.text, fontWeight: "bold", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", textAlign: "center" } }, shoe.name)), /* @__PURE__ */ React.createElement("div", { style: { padding: "0 16px 6px 16px", height: imgH + 24, position: "relative" }, onContextMenu: ADMIN_MODE && !timeTravelDate ? (e) => {
-              e.preventDefault();
-              setContextMenu({ x: e.clientX, y: e.clientY, shoeId: shoe.id, colorway: cw, shortName: shoe.shortName, shoeName: shoe.name, shoeCategory: shoe.category });
-            } : void 0 }, /* @__PURE__ */ React.createElement(
-              ImageSlot,
-              {
-                img: images[metaKey] || null,
-                hoverImg: images[`${metaKey}_hover`] || null,
-                img3: images[`${metaKey}_hover2`] || null,
-                label: cw,
-                accent: col.accent,
-                bg: col.bg,
-                width: imgW,
-                height: imgH,
-                wearDates: cwWears.map((e) => e.date),
-                tier: tierOf(tierMeta, metaKey),
-                isOnIce: cwIsOnIce,
-                isNewPickup: !timeTravelDate && cwIsNew,
-                shoeName: shoe.name,
-                dark,
-                isMobilePublic,
-                purchaseDate: (colorwayMeta[metaKey] || {}).purchaseDate || null,
-                size: (colorwayMeta[metaKey] || {}).size || null,
-                ogYear: (colorwayMeta[metaKey] || {}).ogYear || null,
-                story: (colorwayMeta[metaKey] || {}).story || null,
-                onfootImg: images[`${metaKey}_onfoot`] || null,
-                retailer: (colorwayMeta[metaKey] || {}).retailer || null,
-                releaseYear: (colorwayMeta[metaKey] || {}).releaseYear || null,
-                comfortRating: (colorwayMeta[metaKey] || {}).comfortRating || null,
-                purchasePrice: (colorwayMeta[metaKey] || {}).purchasePrice || null,
-                onUpload: (file) => handleImageUpload(shoe.id, cw, file),
-                onClear: () => setImages((imgs) => {
-                  const n = { ...imgs };
-                  delete n[metaKey];
-                  return n;
-                }),
-                hideLabel: true
-              }
-            ), /* @__PURE__ */ React.createElement(CardLabel, { cw, isNewPickup: !timeTravelDate && cwIsNew, isOnIce: cwIsOnIce, color: CT.text5, style: { marginTop: "4px" } })), /* @__PURE__ */ React.createElement("div", { style: { padding: "0 8px 8px 8px", height: 13 } }));
+            return (
+              // Clicking a single-colorway card goes to the tier animation
+              // (ImageSlot stops propagation on its own click), so use capture
+              // to also close any open accordion panel on the way down - unless
+              // this very card is the panel's anchor (single-colorway shoe being
+              // edited via right-click), in which case leave it open.
+              /* @__PURE__ */ React.createElement(
+                "div",
+                {
+                  key: `${shoe.id}_${cw}`,
+                  onClickCapture: () => {
+                    if (expandedShoe && expandedShoe !== shoe.id) closePanel();
+                  },
+                  style: { background: T.cardBg, border: `1px solid ${expandedShoe === shoe.id ? "var(--vault-red)" : T.border}`, width: imgW + 32, position: "relative", overflow: "hidden" }
+                },
+                /* @__PURE__ */ React.createElement("div", { style: { padding: "10px 16px 4px 16px" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: "12px", color: CT.text, fontWeight: "bold", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", textAlign: "center" } }, shoe.name)),
+                /* @__PURE__ */ React.createElement("div", { style: { padding: "0 16px 6px 16px", height: imgH + 24, position: "relative" }, onContextMenu: ADMIN_MODE && !timeTravelDate ? (e) => {
+                  e.preventDefault();
+                  setContextMenu({ x: e.clientX, y: e.clientY, shoeId: shoe.id, colorway: cw, shortName: shoe.shortName, shoeName: shoe.name, shoeCategory: shoe.category });
+                } : void 0 }, /* @__PURE__ */ React.createElement(
+                  ImageSlot,
+                  {
+                    img: images[metaKey] || null,
+                    hoverImg: images[`${metaKey}_hover`] || null,
+                    img3: images[`${metaKey}_hover2`] || null,
+                    label: cw,
+                    accent: col.accent,
+                    bg: col.bg,
+                    width: imgW,
+                    height: imgH,
+                    wearDates: cwWears.map((e) => e.date),
+                    tier: tierOf(tierMeta, metaKey),
+                    isOnIce: cwIsOnIce,
+                    isNewPickup: !timeTravelDate && cwIsNew,
+                    shoeName: shoe.name,
+                    dark,
+                    isMobilePublic,
+                    purchaseDate: (colorwayMeta[metaKey] || {}).purchaseDate || null,
+                    size: (colorwayMeta[metaKey] || {}).size || null,
+                    ogYear: (colorwayMeta[metaKey] || {}).ogYear || null,
+                    story: (colorwayMeta[metaKey] || {}).story || null,
+                    onfootImg: images[`${metaKey}_onfoot`] || null,
+                    retailer: (colorwayMeta[metaKey] || {}).retailer || null,
+                    releaseYear: (colorwayMeta[metaKey] || {}).releaseYear || null,
+                    comfortRating: (colorwayMeta[metaKey] || {}).comfortRating || null,
+                    purchasePrice: (colorwayMeta[metaKey] || {}).purchasePrice || null,
+                    onUpload: (file) => handleImageUpload(shoe.id, cw, file),
+                    onClear: () => setImages((imgs) => {
+                      const n = { ...imgs };
+                      delete n[metaKey];
+                      return n;
+                    }),
+                    hideLabel: true
+                  }
+                ), /* @__PURE__ */ React.createElement(CardLabel, { cw, isNewPickup: !timeTravelDate && cwIsNew, isOnIce: cwIsOnIce, color: CT.text5, style: { marginTop: "4px" } })),
+                /* @__PURE__ */ React.createElement("div", { style: { padding: "0 8px 8px 8px", height: 13 } })
+              )
+            );
           }
           {
           }
@@ -4483,6 +4508,109 @@ ${entry.shoe} \xB7 ${entry.colorway} \xB7 ${entry.date}`)) {
           background: i === index ? "var(--vault-red)" : "rgba(255,255,255,0.2)",
           transition: "background 0.3s ease"
         } }))));
+      })(),
+      document.body
+    ), ADMIN_MODE && retiringMeta && ReactDOM.createPortal(
+      (() => {
+        const { shoeId, colorway } = retiringMeta;
+        const shoe = inventory.find((s) => s.id === shoeId);
+        const key = `${shoeId}_${colorway}`;
+        const meta = colorwayMeta[key] || {};
+        const tier = tierOf(tierMeta, key);
+        const tierInfo = TIERS[tier] || TIERS.silver;
+        const img = images[key] || null;
+        const cwWears = (wearLog[shoeId] || []).filter((e) => e.colorway === colorway);
+        const lastWorn = cwWears.length ? [...cwWears].sort((a, b) => a.date < b.date ? 1 : -1)[0].date : null;
+        const close = () => setRetiringMeta(null);
+        const confirmRetire = () => {
+          if (!shoe) {
+            close();
+            return;
+          }
+          const entry = {
+            shoeName: shoe.name,
+            colorway,
+            shortName: shoe.shortName,
+            category: shoe.category,
+            tier,
+            purchaseDate: meta.purchaseDate || null,
+            retireDate: retireForm.dateRetired || localDateStr(),
+            reason: retireForm.reason || "Sold",
+            story: retireForm.story || "",
+            lastWorn,
+            img: images[key] || null,
+            hoverImg: images[`${key}_hover`] || null
+          };
+          setGraveyardMeta((g) => ({ ...g, [key]: entry }));
+          setColorways((cws) => ({
+            ...cws,
+            [shoe.shortName]: (cws[shoe.shortName] || []).filter((c) => c !== colorway)
+          }));
+          setWearLog((log) => ({ ...log, [shoeId]: (log[shoeId] || []).filter((e) => e.colorway !== colorway) }));
+          setColorwayMeta((m) => {
+            const n = { ...m };
+            delete n[key];
+            return n;
+          });
+          setTierMeta((tm) => {
+            const n = { ...tm };
+            delete n[key];
+            return n;
+          });
+          setGlowMeta((gm) => {
+            const n = { ...gm };
+            delete n[key];
+            return n;
+          });
+          setVaulted((v) => {
+            if (!v[key]) return v;
+            const n = { ...v };
+            delete n[key];
+            return n;
+          });
+          setColorwayOwned((o) => {
+            const n = { ...o };
+            delete n[key];
+            return n;
+          });
+          setImages((imgs) => {
+            const n = { ...imgs };
+            delete n[key];
+            delete n[`${key}_hover`];
+            delete n[`${key}_hover2`];
+            delete n[`${key}_onfoot`];
+            Object.keys(n).forEach((k) => {
+              if (k.startsWith(`${key}_spin_`)) delete n[k];
+            });
+            return n;
+          });
+          const clearLayout = (layout) => layout.map((row) => row.map(
+            (cell) => cell.code === shoe.shortName && cell.colorway === colorway ? { code: "", colorway: "" } : cell
+          ));
+          setDisplayLayout((l) => clearLayout(l));
+          setDreamLayout((l) => clearLayout(l));
+          close();
+        };
+        return /* @__PURE__ */ React.createElement("div", { onClick: (e) => {
+          if (e.target === e.currentTarget) close();
+        }, style: {
+          position: "fixed",
+          inset: 0,
+          zIndex: 11050,
+          background: "rgba(0,0,0,0.75)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: "20px"
+        } }, /* @__PURE__ */ React.createElement("div", { style: { background: dark ? "#1a1a1a" : "#fff", border: `1px solid ${T.border2}`, width: "100%", maxWidth: "440px", padding: "24px", position: "relative" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10px", letterSpacing: "4px", color: "var(--vault-red)", marginBottom: "6px" } }, "\u{1FAA6} MOVE TO GRAVEYARD"), /* @__PURE__ */ React.createElement("div", { style: { fontSize: "15px", fontWeight: "bold", color: T.text, marginBottom: "2px" } }, shoe ? shoe.name : "?"), /* @__PURE__ */ React.createElement("div", { style: { fontSize: "12px", color: tierInfo.color || T.text4, letterSpacing: "1px", marginBottom: "16px" } }, colorway), img && /* @__PURE__ */ React.createElement("div", { style: { width: "120px", height: "75px", overflow: "hidden", background: dark ? "#222" : "#f5f5f5", marginBottom: "16px" } }, /* @__PURE__ */ React.createElement("img", { src: img, alt: colorway, style: { width: "120px", height: "75px", objectFit: "contain", display: "block" } })), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "flex-end", marginBottom: "12px" } }, /* @__PURE__ */ React.createElement("div", { style: { flex: "1 1 150px" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: "9px", letterSpacing: "2px", color: T.text5, marginBottom: "4px" } }, "REASON"), /* @__PURE__ */ React.createElement("select", { value: retireForm.reason, onChange: (e) => setRetireForm((f) => ({ ...f, reason: e.target.value })), style: { ...IS, fontSize: "12px", padding: "6px" } }, ["Sold", "Donated", "Worn Out", "Gifted", "Other"].map((r) => /* @__PURE__ */ React.createElement("option", { key: r, value: r }, r)))), /* @__PURE__ */ React.createElement("div", { style: { flex: "0 0 150px" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: "9px", letterSpacing: "2px", color: T.text5, marginBottom: "4px" } }, "RETIRE DATE"), /* @__PURE__ */ React.createElement("input", { type: "date", value: retireForm.dateRetired, onChange: (e) => setRetireForm((f) => ({ ...f, dateRetired: e.target.value })), style: { ...IS, fontSize: "12px", padding: "6px" } }))), /* @__PURE__ */ React.createElement("div", { style: { marginBottom: "20px" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: "9px", letterSpacing: "2px", color: T.text5, marginBottom: "4px" } }, "STORY / EPITAPH"), /* @__PURE__ */ React.createElement(
+          "textarea",
+          {
+            placeholder: "How did this pair's story end?",
+            value: retireForm.story,
+            onChange: (e) => setRetireForm((f) => ({ ...f, story: e.target.value })),
+            style: { ...IS, fontSize: "12px", padding: "6px", minHeight: "70px", resize: "vertical" }
+          }
+        )), /* @__PURE__ */ React.createElement("div", { style: { fontSize: "9px", color: T.text5, lineHeight: "1.6", marginBottom: "16px", letterSpacing: "0.5px" } }, "This removes the pair from your collection and creates a tombstone in the Graveyard. Image files on disk are kept, and you can RESTORE it later."), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: "8px", justifyContent: "flex-end" } }, /* @__PURE__ */ React.createElement("button", { onClick: close, style: { background: "transparent", border: "1px solid #bbb", color: T.text7, padding: "8px 18px", cursor: "pointer", fontSize: "10px", letterSpacing: "2px", fontFamily: "'Aptos','Segoe UI',sans-serif" } }, "CANCEL"), /* @__PURE__ */ React.createElement("button", { onClick: confirmRetire, style: { background: "var(--vault-red)", color: "#fff", border: "none", padding: "8px 18px", cursor: "pointer", fontSize: "10px", letterSpacing: "2px", fontFamily: "'Aptos','Segoe UI',sans-serif", fontWeight: "bold" } }, "\u{1FAA6} RETIRE")), /* @__PURE__ */ React.createElement("button", { onClick: close, style: { position: "absolute", top: "16px", right: "16px", background: "transparent", border: "none", color: T.text5, cursor: "pointer", fontSize: "18px", lineHeight: 1 } }, "\u2715")));
       })(),
       document.body
     ), ADMIN_MODE && rouletteOpen && ReactDOM.createPortal(

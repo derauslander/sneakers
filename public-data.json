@@ -3288,13 +3288,6 @@
     "colorway": "Playoffs",
     "date": "2026-05-08"
   },
-  "precomputedOnFeetToday": {
-    "key": "9_Olive",
-    "shoeId": 9,
-    "shoeName": "Air Jordan 9",
-    "shortName": "AJ9",
-    "colorway": "Olive",
-    "date": "2026-12-04"
-  },
-  "builtAt": "2026-12-04T09:41:15.679379Z"
+  "precomputedOnFeetToday": null,
+  "builtAt": "2026-12-06T16:21:20.169433Z"
 }
