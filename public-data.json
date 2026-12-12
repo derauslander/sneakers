@@ -61,6 +61,12 @@
       "category": "Jordan"
     },
     {
+      "id": 18,
+      "name": "Air Jordan 11",
+      "shortName": "AJ11",
+      "category": "Jordan"
+    },
+    {
       "id": 11,
       "name": "Air Jordan 12",
       "shortName": "AJ12",
@@ -113,12 +119,6 @@
       "name": "Air Max 86",
       "shortName": "AM86",
       "category": "Nike"
-    },
-    {
-      "id": 18,
-      "name": "Air Jordan 11",
-      "shortName": "AJ11",
-      "category": "Jordan"
     },
     {
       "id": 19,
@@ -2018,14 +2018,16 @@
       "releaseYear": "2024"
     },
     "18_Space Jam": {
-      "purchaseDate": "",
-      "retailer": "",
-      "size": "",
+      "purchaseDate": "2026-12-12",
+      "retailer": "SNKRS",
+      "size": "12.5",
       "notes": "",
       "ogYear": "",
       "story": "",
       "saleDate": "2026-12-12",
-      "saleTime": "10:00"
+      "saleTime": "10:00",
+      "comfortRating": "",
+      "releaseYear": "2026"
     },
     "19_Voltage Purple": {
       "purchaseDate": "",
@@ -2429,7 +2431,7 @@
     "21_Purple": true,
     "17_Air Max Day (Royal Volt)": true,
     "18_Concord": false,
-    "18_Space Jam": false,
+    "18_Space Jam": true,
     "19_Volt": false,
     "19_Voltage Purple": false,
     "1773621809428_Sea Salt": true,
@@ -2589,8 +2591,8 @@
         "colorway": "Steel"
       },
       {
-        "code": "",
-        "colorway": ""
+        "code": "AJ11",
+        "colorway": "Space Jam"
       },
       {
         "code": "AJ12",
@@ -2822,7 +2824,8 @@
       "3_A Ma Maniere",
       "4_Cave Stone",
       "13_Flint Grey",
-      "7_Cardinal"
+      "7_Cardinal",
+      "18_Space Jam"
     ],
     "a": [
       "4_Black Cement (2019)",
@@ -3289,5 +3292,5 @@
     "date": "2026-05-08"
   },
   "precomputedOnFeetToday": null,
-  "builtAt": "2026-12-06T16:21:20.169433Z"
+  "builtAt": "2026-12-12T15:15:17.231927Z"
 }
