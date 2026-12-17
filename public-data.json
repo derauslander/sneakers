@@ -724,6 +724,12 @@
         "colorway": "Air Max Day (Royal Volt)"
       }
     ],
+    "18": [
+      {
+        "date": "2026-12-17",
+        "colorway": "Space Jam"
+      }
+    ],
     "21": [
       {
         "date": "2026-04-10",
@@ -3268,20 +3274,20 @@
     ]
   },
   "precomputedLastWorn": {
+    "key": "18_Space Jam",
+    "shoeId": 18,
+    "shoeName": "Air Jordan 11",
+    "shortName": "AJ11",
+    "colorway": "Space Jam",
+    "date": "2026-12-17"
+  },
+  "precomputedPreviousWorn": {
     "key": "9_Olive",
     "shoeId": 9,
     "shoeName": "Air Jordan 9",
     "shortName": "AJ9",
     "colorway": "Olive",
     "date": "2026-12-04"
-  },
-  "precomputedPreviousWorn": {
-    "key": "5_Black Metallic Reimagined",
-    "shoeId": 5,
-    "shoeName": "Air Jordan 5",
-    "shortName": "AJ5",
-    "colorway": "Black Metallic Reimagined",
-    "date": "2026-11-25"
   },
   "precomputedUpNext": {
     "key": "8_Playoffs",
@@ -3291,6 +3297,13 @@
     "colorway": "Playoffs",
     "date": "2026-05-08"
   },
-  "precomputedOnFeetToday": null,
-  "builtAt": "2026-12-12T15:15:17.231927Z"
+  "precomputedOnFeetToday": {
+    "key": "18_Space Jam",
+    "shoeId": 18,
+    "shoeName": "Air Jordan 11",
+    "shortName": "AJ11",
+    "colorway": "Space Jam",
+    "date": "2026-12-17"
+  },
+  "builtAt": "2026-12-17T12:55:07.848606Z"
 }
