@@ -670,6 +670,10 @@
       {
         "date": "2026-11-18",
         "colorway": "Hot Lava"
+      },
+      {
+        "date": "2026-12-18",
+        "colorway": "Stone Blue"
       }
     ],
     "16": [
@@ -3274,20 +3278,20 @@
     ]
   },
   "precomputedLastWorn": {
+    "key": "15_Stone Blue",
+    "shoeId": 15,
+    "shoeName": "Air Tech Challenge 2",
+    "shortName": "ATC2",
+    "colorway": "Stone Blue",
+    "date": "2026-12-18"
+  },
+  "precomputedPreviousWorn": {
     "key": "18_Space Jam",
     "shoeId": 18,
     "shoeName": "Air Jordan 11",
     "shortName": "AJ11",
     "colorway": "Space Jam",
     "date": "2026-12-17"
-  },
-  "precomputedPreviousWorn": {
-    "key": "9_Olive",
-    "shoeId": 9,
-    "shoeName": "Air Jordan 9",
-    "shortName": "AJ9",
-    "colorway": "Olive",
-    "date": "2026-12-04"
   },
   "precomputedUpNext": {
     "key": "8_Playoffs",
@@ -3298,12 +3302,12 @@
     "date": "2026-05-08"
   },
   "precomputedOnFeetToday": {
-    "key": "18_Space Jam",
-    "shoeId": 18,
-    "shoeName": "Air Jordan 11",
-    "shortName": "AJ11",
-    "colorway": "Space Jam",
-    "date": "2026-12-17"
+    "key": "15_Stone Blue",
+    "shoeId": 15,
+    "shoeName": "Air Tech Challenge 2",
+    "shortName": "ATC2",
+    "colorway": "Stone Blue",
+    "date": "2026-12-18"
   },
-  "builtAt": "2026-12-17T12:55:07.848606Z"
+  "builtAt": "2026-12-18T11:30:46.048755Z"
 }

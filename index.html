@@ -2367,15 +2367,24 @@ Enter a value like "250" or "$250.00". Remove any extra decimal points.`);
     const longestUnworn = (longestUnwornEntry == null ? void 0 : longestUnwornEntry.shoe) || null;
     const longestUnwornColorway = (longestUnwornEntry == null ? void 0 : longestUnwornEntry.colorway) || null;
     const longestUnwornLastDate = (longestUnwornEntry == null ? void 0 : longestUnwornEntry.lastWorn) || null;
-    const mostRecentEntry = allColorwayEntries.filter((e) => e.lastWorn).reduce((pick, entry) => {
-      if (!pick) return entry;
-      return entry.lastWorn > pick.lastWorn ? entry : pick;
-    }, null);
+    const todayStr = localDateStr();
+    const todayMD = todayStr.slice(5);
+    const mostRecentEntry = (() => {
+      let best = null;
+      inventory.forEach((shoe) => {
+        (colorways[shoe.shortName] || []).forEach((cw) => {
+          if (!isColorwayOwned(shoe.id, cw)) return;
+          const entries = (wearLog[shoe.id] || []).filter((e) => e.colorway === cw);
+          if (!entries.length) return;
+          const lastWorn = [...entries].sort((a, b) => a.date < b.date ? 1 : -1)[0].date;
+          if (!best || lastWorn > best.lastWorn) best = { shoe, colorway: cw, lastWorn };
+        });
+      });
+      return best;
+    })();
     const lastWornShoe = (mostRecentEntry == null ? void 0 : mostRecentEntry.shoe) || null;
     const lastWornColorway = (mostRecentEntry == null ? void 0 : mostRecentEntry.colorway) || null;
     const lastWornDate = (mostRecentEntry == null ? void 0 : mostRecentEntry.lastWorn) || null;
-    const todayStr = localDateStr();
-    const todayMD = todayStr.slice(5);
     const isWearingToday = !!lastWornDate && lastWornDate === todayStr;
     const previousWornEntry = isWearingToday ? allColorwayEntries.filter((e) => e.lastWorn && e.lastWorn < todayStr).reduce((pick, entry) => {
       if (!pick) return entry;
@@ -4791,6 +4800,13 @@ ${entry.shoe} \xB7 ${entry.colorway} \xB7 ${entry.date}`)) {
             setRetiringMeta({ shoeId, colorway, shortName });
             setRetireForm({ reason: "Worn Out", dateRetired: localDateStr(), story: "" });
             setContextMenu(null);
+          } },
+          // Clean delete with no tombstone - for consumables like running
+          // shoes that cycle out every few weeks and would clutter the
+          // graveyard. handleDeleteColorway has its own confirm dialog.
+          { label: "REMOVE (no tombstone)", icon: "\u{1F5D1}", danger: true, action: () => {
+            setContextMenu(null);
+            if (shoe) handleDeleteColorway(shoe, colorway);
           } }
         ];
         const menuW = 200, menuH = 220;
