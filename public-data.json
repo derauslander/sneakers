@@ -586,6 +586,10 @@
       {
         "date": "2026-05-29",
         "colorway": "Flu Game"
+      },
+      {
+        "date": "2026-12-23",
+        "colorway": "Flu Game"
       }
     ],
     "12": [
@@ -3286,30 +3290,14 @@
     ]
   },
   "precomputedLastWorn": {
-    "key": "4_White Cement",
-    "shoeId": 4,
-    "shoeName": "Air Jordan 4",
-    "shortName": "AJ4",
-    "colorway": "White Cement",
-    "date": "2026-12-22"
-  },
-  "precomputedPreviousWorn": {
-    "key": "8_Playoffs",
-    "shoeId": 8,
-    "shoeName": "Air Jordan 8",
-    "shortName": "AJ8",
-    "colorway": "Playoffs",
-    "date": "2026-12-19"
-  },
-  "precomputedUpNext": {
     "key": "11_Flu Game",
     "shoeId": 11,
     "shoeName": "Air Jordan 12",
     "shortName": "AJ12",
     "colorway": "Flu Game",
-    "date": "2026-05-29"
+    "date": "2026-12-23"
   },
-  "precomputedOnFeetToday": {
+  "precomputedPreviousWorn": {
     "key": "4_White Cement",
     "shoeId": 4,
     "shoeName": "Air Jordan 4",
@@ -3317,5 +3305,21 @@
     "colorway": "White Cement",
     "date": "2026-12-22"
   },
-  "builtAt": "2026-12-22T11:50:13.193910Z"
+  "precomputedUpNext": {
+    "key": "3_Rare Air",
+    "shoeId": 3,
+    "shoeName": "Air Jordan 3",
+    "shortName": "AJ3",
+    "colorway": "Rare Air",
+    "date": "2026-06-12"
+  },
+  "precomputedOnFeetToday": {
+    "key": "11_Flu Game",
+    "shoeId": 11,
+    "shoeName": "Air Jordan 12",
+    "shortName": "AJ12",
+    "colorway": "Flu Game",
+    "date": "2026-12-23"
+  },
+  "builtAt": "2026-12-23T11:28:14.154784Z"
 }
