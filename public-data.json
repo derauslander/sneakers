@@ -282,6 +282,10 @@
       {
         "date": "2026-11-04",
         "colorway": "A Ma Maniere WYWS"
+      },
+      {
+        "date": "2026-12-25",
+        "colorway": "Rare Air"
       }
     ],
     "4": [
@@ -3290,30 +3294,14 @@
     ]
   },
   "precomputedLastWorn": {
-    "key": "11_Flu Game",
-    "shoeId": 11,
-    "shoeName": "Air Jordan 12",
-    "shortName": "AJ12",
-    "colorway": "Flu Game",
-    "date": "2026-12-23"
-  },
-  "precomputedPreviousWorn": {
-    "key": "4_White Cement",
-    "shoeId": 4,
-    "shoeName": "Air Jordan 4",
-    "shortName": "AJ4",
-    "colorway": "White Cement",
-    "date": "2026-12-22"
-  },
-  "precomputedUpNext": {
     "key": "3_Rare Air",
     "shoeId": 3,
     "shoeName": "Air Jordan 3",
     "shortName": "AJ3",
     "colorway": "Rare Air",
-    "date": "2026-06-12"
+    "date": "2026-12-25"
   },
-  "precomputedOnFeetToday": {
+  "precomputedPreviousWorn": {
     "key": "11_Flu Game",
     "shoeId": 11,
     "shoeName": "Air Jordan 12",
@@ -3321,5 +3309,21 @@
     "colorway": "Flu Game",
     "date": "2026-12-23"
   },
-  "builtAt": "2026-12-23T11:28:14.154784Z"
+  "precomputedUpNext": {
+    "key": "1774096319133_Billy Hoyle",
+    "shoeId": 1774096319133,
+    "shoeName": "Air Command Force",
+    "shortName": "ACF",
+    "colorway": "Billy Hoyle",
+    "date": "2026-06-19"
+  },
+  "precomputedOnFeetToday": {
+    "key": "3_Rare Air",
+    "shoeId": 3,
+    "shoeName": "Air Jordan 3",
+    "shortName": "AJ3",
+    "colorway": "Rare Air",
+    "date": "2026-12-25"
+  },
+  "builtAt": "2026-12-25T16:46:58.576368Z"
 }
