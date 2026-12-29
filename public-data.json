@@ -690,6 +690,10 @@
       {
         "date": "2026-12-18",
         "colorway": "Stone Blue"
+      },
+      {
+        "date": "2026-12-29",
+        "colorway": "Pixel Court"
       }
     ],
     "16": [
@@ -3091,11 +3095,11 @@
         "wears": 5
       },
       {
-        "shoeId": 3,
-        "shoeName": "Air Jordan 3",
-        "shortName": "AJ3",
-        "colorway": "A Ma Maniere WYWS",
-        "wears": 5
+        "shoeId": 15,
+        "shoeName": "Air Tech Challenge 2",
+        "shortName": "ATC2",
+        "colorway": "Pixel Court",
+        "wears": 3
       }
     ],
     "iceRanked": [
@@ -3294,20 +3298,20 @@
     ]
   },
   "precomputedLastWorn": {
+    "key": "15_Pixel Court",
+    "shoeId": 15,
+    "shoeName": "Air Tech Challenge 2",
+    "shortName": "ATC2",
+    "colorway": "Pixel Court",
+    "date": "2026-12-29"
+  },
+  "precomputedPreviousWorn": {
     "key": "3_Rare Air",
     "shoeId": 3,
     "shoeName": "Air Jordan 3",
     "shortName": "AJ3",
     "colorway": "Rare Air",
     "date": "2026-12-25"
-  },
-  "precomputedPreviousWorn": {
-    "key": "11_Flu Game",
-    "shoeId": 11,
-    "shoeName": "Air Jordan 12",
-    "shortName": "AJ12",
-    "colorway": "Flu Game",
-    "date": "2026-12-23"
   },
   "precomputedUpNext": {
     "key": "1774096319133_Billy Hoyle",
@@ -3318,12 +3322,12 @@
     "date": "2026-06-19"
   },
   "precomputedOnFeetToday": {
-    "key": "3_Rare Air",
-    "shoeId": 3,
-    "shoeName": "Air Jordan 3",
-    "shortName": "AJ3",
-    "colorway": "Rare Air",
-    "date": "2026-12-25"
+    "key": "15_Pixel Court",
+    "shoeId": 15,
+    "shoeName": "Air Tech Challenge 2",
+    "shortName": "ATC2",
+    "colorway": "Pixel Court",
+    "date": "2026-12-29"
   },
-  "builtAt": "2026-12-25T16:46:58.576368Z"
+  "builtAt": "2026-12-29T12:26:02.479769Z"
 }
