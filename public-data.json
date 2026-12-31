@@ -782,6 +782,10 @@
       {
         "date": "2026-06-19",
         "colorway": "Billy Hoyle"
+      },
+      {
+        "date": "2026-12-31",
+        "colorway": "Billy Hoyle"
       }
     ]
   },
@@ -3302,30 +3306,14 @@
     ]
   },
   "precomputedLastWorn": {
-    "key": "10_Steel",
-    "shoeId": 10,
-    "shoeName": "Air Jordan 10",
-    "shortName": "AJ10",
-    "colorway": "Steel",
-    "date": "2026-12-30"
-  },
-  "precomputedPreviousWorn": {
-    "key": "15_Pixel Court",
-    "shoeId": 15,
-    "shoeName": "Air Tech Challenge 2",
-    "shortName": "ATC2",
-    "colorway": "Pixel Court",
-    "date": "2026-12-29"
-  },
-  "precomputedUpNext": {
     "key": "1774096319133_Billy Hoyle",
     "shoeId": 1774096319133,
     "shoeName": "Air Command Force",
     "shortName": "ACF",
     "colorway": "Billy Hoyle",
-    "date": "2026-06-19"
+    "date": "2026-12-31"
   },
-  "precomputedOnFeetToday": {
+  "precomputedPreviousWorn": {
     "key": "10_Steel",
     "shoeId": 10,
     "shoeName": "Air Jordan 10",
@@ -3333,5 +3321,21 @@
     "colorway": "Steel",
     "date": "2026-12-30"
   },
-  "builtAt": "2026-12-30T12:11:36.060468Z"
+  "precomputedUpNext": {
+    "key": "4_Cave Stone",
+    "shoeId": 4,
+    "shoeName": "Air Jordan 4",
+    "shortName": "AJ4",
+    "colorway": "Cave Stone",
+    "date": "2026-06-27"
+  },
+  "precomputedOnFeetToday": {
+    "key": "1774096319133_Billy Hoyle",
+    "shoeId": 1774096319133,
+    "shoeName": "Air Command Force",
+    "shortName": "ACF",
+    "colorway": "Billy Hoyle",
+    "date": "2026-12-31"
+  },
+  "builtAt": "2026-12-31T12:20:34.161077Z"
 }
