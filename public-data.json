@@ -3329,13 +3329,6 @@
     "colorway": "Cave Stone",
     "date": "2026-06-27"
   },
-  "precomputedOnFeetToday": {
-    "key": "1774096319133_Billy Hoyle",
-    "shoeId": 1774096319133,
-    "shoeName": "Air Command Force",
-    "shortName": "ACF",
-    "colorway": "Billy Hoyle",
-    "date": "2026-12-31"
-  },
-  "builtAt": "2026-12-31T12:20:34.161077Z"
+  "precomputedOnFeetToday": null,
+  "builtAt": "2027-01-01T12:03:37.486373Z"
 }

@@ -4076,12 +4076,14 @@ ${entry.shoe} \xB7 ${entry.colorway} \xB7 ${entry.date}`)) {
     })(), view === "review" && (() => {
       const reviewYear = (/* @__PURE__ */ new Date()).getFullYear() - 1;
       const yearStr = String(reviewYear);
+      const isIron = (key) => tierOf(tierMeta, key) === "iron";
       const yearWears = [];
       inventory.forEach((shoe) => {
         const entries = wearLog[shoe.id] || wearLog[String(shoe.id)] || [];
         entries.forEach((e) => {
           if (e.date.startsWith(yearStr)) {
             const key = `${shoe.id}_${e.colorway}`;
+            if (isIron(key)) return;
             yearWears.push({ shoe, colorway: e.colorway, date: e.date, key, img: images[key] || null });
           }
         });
@@ -4101,6 +4103,7 @@ ${entry.shoe} \xB7 ${entry.colorway} \xB7 ${entry.date}`)) {
         (colorways[shoe.shortName] || []).forEach((cw) => {
           const key = `${shoe.id}_${cw}`;
           const meta = colorwayMeta[key] || {};
+          if (isIron(key)) return;
           if (meta.purchaseDate && meta.purchaseDate.startsWith(yearStr)) {
             newPickups.push({ shoe, colorway: cw, key, purchaseDate: meta.purchaseDate, img: images[key] || null });
           }
@@ -4117,6 +4120,7 @@ ${entry.shoe} \xB7 ${entry.colorway} \xB7 ${entry.date}`)) {
         Object.entries(byCw).forEach(([cw, firstDate]) => {
           if (!firstDate.startsWith(yearStr)) return;
           const key = `${shoe.id}_${cw}`;
+          if (isIron(key)) return;
           const meta = colorwayMeta[key] || {};
           const pd = meta.purchaseDate;
           if (pd && !pd.startsWith(yearStr)) {
@@ -4128,6 +4132,7 @@ ${entry.shoe} \xB7 ${entry.colorway} \xB7 ${entry.date}`)) {
       iceBreakers.sort((a, b) => a.firstWorn < b.firstWorn ? -1 : 1);
       const retiredPairs = [];
       Object.entries(graveyardMeta).forEach(([entryKey, entry]) => {
+        if (entry.tier === "iron") return;
         if (entry.retireDate && entry.retireDate.startsWith(yearStr)) {
           retiredPairs.push({ entryKey, ...entry });
         }
